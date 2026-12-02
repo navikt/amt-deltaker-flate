@@ -14,8 +14,8 @@ import {
 import { useEffect, useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import {
+  createPameldingFormSchema,
   generateFormDefaultValues,
-  pameldingFormSchema,
   PameldingFormValues
 } from '../../../model/PameldingFormValues.ts'
 import { useDeltakerContext } from '../../tiltak/DeltakerContext.tsx'
@@ -43,7 +43,7 @@ export const PameldingForm = ({ className, focusOnOpen }: Props) => {
 
   const methods = useForm<PameldingFormValues>({
     defaultValues,
-    resolver: zodResolver(pameldingFormSchema),
+    resolver: zodResolver(createPameldingFormSchema(deltaker.deltakerliste)),
     shouldFocusError: false
   })
 
