@@ -44,6 +44,46 @@ describe('PameldingForm', () => {
     onSubmit.mockClear()
   })
 
+  it('validerer innholdsvalg fra deltakerlisten og sender bare formverdier', async () => {
+    const user = userEvent.setup()
+    renderWithDeltakerContext(
+      <PameldingFormContextProvider>
+        <PameldingForm />
+      </PameldingFormContextProvider>,
+      lagDeltaker(
+        { bakgrunnsinformasjon: 'Trenger hjelp til å finne arbeid' },
+        {
+          tilgjengeligInnhold: {
+            ledetekst: null,
+            innhold: [
+              { tekst: 'Arbeidstrening', innholdskode: 'arbeidstrening' }
+            ]
+          }
+        }
+      )
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Fortsett' }))
+
+    expect(
+      await screen.findByRole('link', {
+        name: 'Velg minst ett innhold for tiltaket.'
+      })
+    ).toHaveAttribute('href', '#valgteInnhold')
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('checkbox', { name: 'Arbeidstrening' }))
+    await user.click(screen.getByRole('button', { name: 'Fortsett' }))
+
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1))
+    const verdier = onSubmit.mock.calls[0][0]
+    expect(verdier).toEqual(
+      expect.objectContaining({ valgteInnhold: ['arbeidstrening'] })
+    )
+    expect(verdier).not.toHaveProperty('tiltakskode')
+    expect(verdier).not.toHaveProperty('tilgjengeligInnhold')
+  })
+
   it.each([
     Tiltakskode.ENKELTPLASS_ARBEIDSMARKEDSOPPLAERING,
     Tiltakskode.ENKELTPLASS_FAG_OG_YRKESOPPLAERING,

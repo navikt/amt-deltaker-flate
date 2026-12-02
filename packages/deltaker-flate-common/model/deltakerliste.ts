@@ -9,9 +9,9 @@ import { opplaringKategoriseringSchema } from './kodeverk'
 import { prisinformasjonSchema } from './prisinformasjon'
 import { nullableDateSchema } from './utils'
 
-export const deltakerlisteStatusSchema = z.enum(DeltakerlisteStatus)
+const deltakerlisteStatusSchema = z.enum(DeltakerlisteStatus)
 
-export const innholdselementSchema = z.object({
+const innholdselementSchema = z.object({
   tekst: z.string(),
   innholdskode: z.string()
 })
@@ -21,7 +21,7 @@ const tilgjengeligInnholdSchema = z.object({
   innhold: z.array(innholdselementSchema)
 })
 
-export const visningsnavnSchema = z.object({
+const visningsnavnSchema = z.object({
   tiltakHosArrangorTittel: z.string(),
   tiltakHosArrangorIngressTekst: z.string(),
   kladdTiltakHosArrangorTittel: z.string()

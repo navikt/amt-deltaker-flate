@@ -1,7 +1,7 @@
 import {
+  Deltakerliste,
   harBakgrunnsinfo,
   INNHOLD_TYPE_ANNET,
-  innholdselementSchema,
   Tiltakskode
 } from 'deltaker-flate-common'
 import { z } from 'zod'
@@ -25,104 +25,108 @@ export const erInnholdPakrevd = (tiltakskode: Tiltakskode) =>
     Tiltakskode.OPPFOLGING
   ].includes(tiltakskode)
 
-export const pameldingFormSchema = z
-  .object({
-    tiltakskode: z.enum(Tiltakskode),
-    tilgjengeligInnhold: innholdselementSchema.array(),
-    innholdsTekst: z
-      .string()
-      .max(
-        BESKRIVELSE_ANNET_MAX_TEGN,
-        `Tiltaksinnholdet kan ikke være mer enn ${BESKRIVELSE_MAX_TEGN} tegn.`
-      )
-      .optional(),
-    valgteInnhold: z.string().array(),
-    innholdAnnetBeskrivelse: z
-      .string()
-      .max(
-        BESKRIVELSE_MAX_TEGN,
-        `Tiltaksinnholdet "Annet" kan ikke være mer enn ${BESKRIVELSE_MAX_TEGN} tegn.`
-      )
-      .optional(),
-    bakgrunnsinformasjon: z
-      .string()
-      .max(
-        bakgrunnsinfoSporsmal.maksTegn,
-        `Bakgrunnsinfo kan ikke være mer enn ${bakgrunnsinfoSporsmal.maksTegn} tegn.`
-      ),
-    deltakelsesprosentValg: z.enum(DeltakelsesprosentValg).optional(),
-    deltakelsesprosent: z
-      .number({
-        error: () => deltakelsesprosentFeilmelding
-      })
-      .int({ message: deltakelsesprosentFeilmelding })
-      .gte(1, { message: deltakelsesprosentFeilmelding })
-      .lte(100, { message: deltakelsesprosentFeilmelding })
-      .optional(),
-    dagerPerUke: z
-      .number({
-        error: () => dagerPerUkeFeilmelding
-      })
-      .int({ message: dagerPerUkeFeilmelding })
-      .gte(1, { message: dagerPerUkeFeilmelding })
-      .lte(5, { message: dagerPerUkeFeilmelding })
-      .optional()
-  })
-  .refine(
-    (schema) =>
-      !harBakgrunnsinfo(schema.tiltakskode) ||
-      schema.bakgrunnsinformasjon.trim().length > 0,
-    {
-      message: 'Bakgrunnsinfo må fylles ut',
-      path: ['bakgrunnsinformasjon']
-    }
-  )
-  .refine(
-    (schema) => {
-      if (
-        schema.tilgjengeligInnhold.length > 0 &&
-        erInnholdPakrevd(schema.tiltakskode)
-      ) {
-        return schema.valgteInnhold.length > 0
-      } else return true
-    },
-    {
-      message: 'Velg minst ett innhold for tiltaket.',
-      path: ['valgteInnhold']
-    }
-  )
-  .refine(
-    (schema) => {
-      if (
-        erInnholdPakrevd(schema.tiltakskode) &&
-        schema.valgteInnhold?.find(
-          (valgtInnhold) => valgtInnhold === INNHOLD_TYPE_ANNET
+export const createPameldingFormSchema = ({
+  tiltakskode,
+  tilgjengeligInnhold
+}: Deltakerliste) =>
+  z
+    .object({
+      innholdsTekst: z
+        .string()
+        .max(
+          BESKRIVELSE_ANNET_MAX_TEGN,
+          `Tiltaksinnholdet kan ikke være mer enn ${BESKRIVELSE_MAX_TEGN} tegn.`
         )
-      ) {
-        return schema.innholdAnnetBeskrivelse
-          ? schema.innholdAnnetBeskrivelse?.length > 0
-          : false
-      } else return true
-    },
-    {
-      message: 'Når «Annet» er valgt, må du skrive noe innhold.',
-      path: ['innholdAnnetBeskrivelse']
-    }
-  )
-  .refine(
-    (schema) => {
-      // deltakelsesprosent er påkrevd hvis vi velger NEI
-      if (schema.deltakelsesprosentValg === DeltakelsesprosentValg.NEI) {
-        return !!schema.deltakelsesprosent
-      } else return true
-    },
-    {
-      message: deltakelsesprosentFeilmelding,
-      path: ['deltakelsesprosent']
-    }
-  )
+        .optional(),
+      valgteInnhold: z.string().array(),
+      innholdAnnetBeskrivelse: z
+        .string()
+        .max(
+          BESKRIVELSE_MAX_TEGN,
+          `Tiltaksinnholdet "Annet" kan ikke være mer enn ${BESKRIVELSE_MAX_TEGN} tegn.`
+        )
+        .optional(),
+      bakgrunnsinformasjon: z
+        .string()
+        .max(
+          bakgrunnsinfoSporsmal.maksTegn,
+          `Bakgrunnsinfo kan ikke være mer enn ${bakgrunnsinfoSporsmal.maksTegn} tegn.`
+        ),
+      deltakelsesprosentValg: z.enum(DeltakelsesprosentValg).optional(),
+      deltakelsesprosent: z
+        .number({
+          error: () => deltakelsesprosentFeilmelding
+        })
+        .int({ message: deltakelsesprosentFeilmelding })
+        .gte(1, { message: deltakelsesprosentFeilmelding })
+        .lte(100, { message: deltakelsesprosentFeilmelding })
+        .optional(),
+      dagerPerUke: z
+        .number({
+          error: () => dagerPerUkeFeilmelding
+        })
+        .int({ message: dagerPerUkeFeilmelding })
+        .gte(1, { message: dagerPerUkeFeilmelding })
+        .lte(5, { message: dagerPerUkeFeilmelding })
+        .optional()
+    })
+    .refine(
+      (schema) =>
+        !harBakgrunnsinfo(tiltakskode.kode) ||
+        schema.bakgrunnsinformasjon.trim().length > 0,
+      {
+        message: 'Bakgrunnsinfo må fylles ut',
+        path: ['bakgrunnsinformasjon']
+      }
+    )
+    .refine(
+      (schema) => {
+        if (
+          tilgjengeligInnhold.innhold.length > 0 &&
+          erInnholdPakrevd(tiltakskode.kode)
+        ) {
+          return schema.valgteInnhold.length > 0
+        } else return true
+      },
+      {
+        message: 'Velg minst ett innhold for tiltaket.',
+        path: ['valgteInnhold']
+      }
+    )
+    .refine(
+      (schema) => {
+        if (
+          erInnholdPakrevd(tiltakskode.kode) &&
+          schema.valgteInnhold?.find(
+            (valgtInnhold) => valgtInnhold === INNHOLD_TYPE_ANNET
+          )
+        ) {
+          return schema.innholdAnnetBeskrivelse
+            ? schema.innholdAnnetBeskrivelse?.length > 0
+            : false
+        } else return true
+      },
+      {
+        message: 'Når «Annet» er valgt, må du skrive noe innhold.',
+        path: ['innholdAnnetBeskrivelse']
+      }
+    )
+    .refine(
+      (schema) => {
+        // deltakelsesprosent er påkrevd hvis vi velger NEI
+        if (schema.deltakelsesprosentValg === DeltakelsesprosentValg.NEI) {
+          return !!schema.deltakelsesprosent
+        } else return true
+      },
+      {
+        message: deltakelsesprosentFeilmelding,
+        path: ['deltakelsesprosent']
+      }
+    )
 
-export type PameldingFormValues = z.infer<typeof pameldingFormSchema>
+export type PameldingFormValues = z.infer<
+  ReturnType<typeof createPameldingFormSchema>
+>
 
 export const generateValgtInnholdKoder = (
   pamelding: DeltakerResponse
@@ -152,8 +156,6 @@ export const generateFormDefaultValues = (
   }
 
   return {
-    tiltakskode: pamelding.deltakerliste.tiltakskode.kode,
-    tilgjengeligInnhold: pamelding.deltakerliste.tilgjengeligInnhold.innhold,
     valgteInnhold: generateValgtInnholdKoder(pamelding),
     innholdAnnetBeskrivelse: getInnholdAnnetBeskrivelse(pamelding),
     innholdsTekst: getInnholdAnnetBeskrivelse(pamelding),
