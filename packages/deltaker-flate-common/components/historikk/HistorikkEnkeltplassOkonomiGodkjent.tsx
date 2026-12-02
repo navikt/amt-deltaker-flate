@@ -16,7 +16,10 @@ export const HistorikkEnkeltplassOkonomiGodkjent = ({
   endringsHistorikk,
   tiltakskode
 }: Props) => {
-  if (endringsHistorikk.erForsteGodkjenning) {
+  if (
+    endringsHistorikk.erForsteGodkjenning &&
+    endringsHistorikk.vedtaksdetaljer
+  ) {
     return (
       <HistorikkOpplaringGodkjent
         endringsHistorikk={endringsHistorikk}

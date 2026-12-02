@@ -23,6 +23,7 @@ export const HistorikkOpplaringGodkjent = ({
 }: Props) => {
   const { endretAv, endretAvEnhet, endret, prisinformasjon, vedtaksdetaljer } =
     endringsHistorikk
+  const harVedtaksdetaljer = Boolean(vedtaksdetaljer)
 
   return (
     <HistorikkElement
@@ -35,7 +36,9 @@ export const HistorikkOpplaringGodkjent = ({
       }
     >
       <BodyShort size="small" className="mb-2">
-        Pris og betalingsbetingelser er godkjent, og vedtak er fattet.
+        {harVedtaksdetaljer
+          ? 'Pris og betalingsbetingelser er godkjent, og vedtak er fattet.'
+          : 'Pris og betalingsbetingelser er godkjent.'}
       </BodyShort>
 
       <Detail textColor="subtle">
@@ -46,18 +49,16 @@ export const HistorikkOpplaringGodkjent = ({
         variant="moderate"
         size="small"
         className="mt-2"
-        header="Søknaden som ble godkjent"
+        header={
+          harVedtaksdetaljer ? 'Søknaden som ble godkjent' : 'Godkjenningen'
+        }
       >
         {vedtaksdetaljer ? (
           <EnkeltplassVedtaksdetaljer
             vedtak={vedtaksdetaljer}
             tiltakskode={tiltakskode}
           />
-        ) : (
-          <BodyLong size="small">
-            Detaljene i vedtaket er ikke tilgjengelige for denne godkjenningen.
-          </BodyLong>
-        )}
+        ) : null}
         <BodyLong size="small" weight="semibold" className="mt-2">
           Pris og betalingsbetingelser
         </BodyLong>

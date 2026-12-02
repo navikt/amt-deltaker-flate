@@ -37,6 +37,8 @@ const visHistorikk = (endringsHistorikk: EnkeltplassOkonomiGodkjent) =>
     })
   ).join(' ')
 
+const utenMellomrom = (tekst: string) => tekst.replace(/\s/g, '')
+
 const vedtaksdetaljer: NonNullable<
   EnkeltplassOkonomiGodkjent['vedtaksdetaljer']
 > = {
@@ -83,7 +85,7 @@ describe('HistorikkEnkeltplassOkonomiGodkjent', () => {
     const text = extractText(
       HistorikkEnkeltplassOkonomiGodkjent({
         tiltakskode: Tiltakskode.HOYERE_UTDANNING,
-        endringsHistorikk: lagEnkeltplassOkonomiGodkjent()
+        endringsHistorikk: lagEnkeltplassOkonomiGodkjent({ vedtaksdetaljer })
       })
     ).join(' ')
 
@@ -134,16 +136,24 @@ describe('HistorikkEnkeltplassOkonomiGodkjent', () => {
   )
 
   it.each([
-    { erForsteGodkjenning: true, tittel: 'Opplæring godkjent' },
+    {
+      erForsteGodkjenning: true,
+      vedtaksdetaljer,
+      tittel: 'Opplæring godkjent'
+    },
     {
       erForsteGodkjenning: false,
+      vedtaksdetaljer: undefined,
       tittel: 'Godkjent: Endre pris og betalingsbetingelser'
     }
   ])(
     'viser bare dato uten navn og enhet ($tittel)',
-    ({ erForsteGodkjenning, tittel }) => {
+    ({ erForsteGodkjenning, vedtaksdetaljer, tittel }) => {
       const historikk = {
-        ...lagEnkeltplassOkonomiGodkjent({ erForsteGodkjenning }),
+        ...lagEnkeltplassOkonomiGodkjent({
+          erForsteGodkjenning,
+          vedtaksdetaljer
+        }),
         endretAv: null,
         endretAvEnhet: null
       } satisfies Extract<
@@ -185,7 +195,7 @@ describe('HistorikkEnkeltplassOkonomiGodkjent', () => {
     expect(text).toContain('Utdanningsprogram ved vedtak')
     expect(text).toContain('3 dager')
     expect(text).toContain('Bakgrunn ved vedtak\nAndre linje')
-    expect(text.replaceAll('\u00a0', ' ')).toContain('20 000')
+    expect(utenMellomrom(text)).toContain('20000')
     expect(text).toContain('Begrunnelse ved vedtak')
     expect(text).not.toContain('ikke tilgjengelig')
   })
@@ -203,7 +213,7 @@ describe('HistorikkEnkeltplassOkonomiGodkjent', () => {
     )
 
     expect(text).toContain('Endringen som ble godkjent')
-    expect(text.replaceAll('\u00a0', ' ')).toContain('35 000')
+    expect(utenMellomrom(text)).toContain('35000')
     expect(text).not.toContain('Søknaden som ble godkjent')
     expect(text).not.toContain('Opplæring ved vedtak')
     expect(text).not.toContain('Utdanningsprogram ved vedtak')
@@ -228,9 +238,12 @@ describe('HistorikkEnkeltplassOkonomiGodkjent', () => {
       })
     )
 
-    expect(text).toContain('Detaljene i vedtaket er ikke tilgjengelige')
-    expect(text.replaceAll('\u00a0', ' ')).toContain('20 000')
-    expect(text).not.toContain('Historisk prisinformasjon er ikke tilgjengelig')
+    expect(text).toContain('Godkjent: Endre pris og betalingsbetingelser')
+    expect(text).toContain('Endringen som ble godkjent')
+    expect(text).not.toContain('Opplæring godkjent')
+    expect(text).not.toContain('vedtak er fattet')
+    expect(text).not.toContain('Detaljene i vedtaket er ikke tilgjengelige')
+    expect(utenMellomrom(text)).toContain('20000')
   })
 
   it('forklarer manglende historisk pris og viser tilgjengelige vedtaksdetaljer', () => {
@@ -275,7 +288,7 @@ describe('HistorikkEnkeltplassOkonomiGodkjent', () => {
       })
     )
 
-    expect(text.replaceAll('\u00a0', ' ')).toContain('12 000')
+    expect(utenMellomrom(text)).toContain('12000')
     expect(text).toContain('Utbetaling skjer når utgiftene er dokumentert')
     expect(text).toContain('Betalingsbetingelser ved vedtak')
   })
