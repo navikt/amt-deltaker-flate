@@ -62,7 +62,7 @@ jobs:
           fi
 
       - name: Last opp filer til CDN
-        uses: nais/deploy/actions/cdn-upload/v2@6fe576e10c7a325643bad96566bd6cb180a2f782 # master
+        uses: nais/deploy/actions/cdn-upload/v2@366155d39100be89109902c3c86e9559320240c0 # master
         with:
           team: amt
           source: build
