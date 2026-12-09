@@ -15,27 +15,16 @@ updates:
       time: '05:00'
       timezone: Europe/Oslo
     cooldown:
-      default-days: 4
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
       major:
         update-types:
           - 'major'
-      nav-dependencies:
-        patterns:
-          - '@navikt/*'
-          - '@nais/*'
-      development-dependencies:
-        dependency-type: 'development'
+      minor-and-patch:
         update-types:
-          - 'minor'
           - 'patch'
-      production-dependencies:
-        dependency-type: 'production'
-        update-types:
           - 'minor'
-          - 'patch'
-
     ignore:
       - dependency-name: 'typescript'
         # Vent til 7.1.0 kommer pga bedre støtte
@@ -46,5 +35,5 @@ updates:
     schedule:
       interval: 'weekly'
     cooldown:
-      default-days: 4
+      default-days: 7
     open-pull-requests-limit: 10
