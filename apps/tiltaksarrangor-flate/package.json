@@ -27,7 +27,7 @@
     "@navikt/ds-css": "catalog:",
     "@navikt/ds-react": "catalog:",
     "@navikt/nav-dekoratoren-moduler": "catalog:",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "classnames": "^2.5.1",
     "dayjs": "catalog:",
     "deltaker-flate-common": "workspace:*",
