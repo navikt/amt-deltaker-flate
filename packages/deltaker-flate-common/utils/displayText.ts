@@ -309,6 +309,10 @@ export const getEndringsTittel = (endring: Endring) => {
           return 'Tilbakekalt: Endre pris og betalingsbetingelser'
       }
     }
+    case EndringType.GodkjennPrisinfoHovedvedtak:
+      return 'Opplæring godkjent'
+    case EndringType.GodkjennPrisinfoEndringsvedtak:
+      return 'Godkjent: Endre pris og betalingsbetingelser'
   }
 }
 

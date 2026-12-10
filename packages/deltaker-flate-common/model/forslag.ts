@@ -11,8 +11,7 @@ export enum HistorikkType {
   EndringFraArrangor = 'EndringFraArrangor',
   ImportertFraArena = 'ImportertFraArena',
   VurderingFraArrangor = 'VurderingFraArrangor',
-  EndringFraTiltakskoordinator = 'EndringFraTiltakskoordinator',
-  EnkeltplassOkonomiGodkjent = 'EnkeltplassOkonomiGodkjent'
+  EndringFraTiltakskoordinator = 'EndringFraTiltakskoordinator'
 }
 
 export enum ForslagStatusType {
