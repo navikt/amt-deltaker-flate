@@ -6,13 +6,16 @@ import {
   lagDeltaker,
   renderWithDeltakerContext
 } from '../test-utils/deltaker-context-test-utils'
+import { useFeatureToggles } from '../../hooks/useFeatureToggles.ts'
 import { ForNavAnsatt } from './ForNavAnsatt'
 
-vi.mock('../../../hooks/useFeatureToggles.ts', () => ({
-  useFeatureToggles: () => ({
-    erKometMasterForTiltak: () => true
-  })
+vi.mock('../../hooks/useFeatureToggles.ts', () => ({
+  useFeatureToggles: vi.fn()
 }))
+
+vi.mocked(useFeatureToggles).mockReturnValue({
+  erKometMasterForTiltak: () => true
+})
 
 const lagDeltakerMedLopenummer = (
   statusType: DeltakerStatusType,
