@@ -1,7 +1,7 @@
 import { DeltakerStatusType, FeilregistrertInfo } from 'deltaker-flate-common'
 import { Tilbakeknapp } from '../components/Tilbakeknapp.tsx'
 import { DeltakerInfo } from '../components/tiltak/DeltakerInfo.tsx'
-import { ForNAVAnsatt } from '../components/tiltak/ForNAVAnsatt.tsx'
+import { ForNavAnsatt } from '../components/tiltak/ForNavAnsatt.tsx'
 import { useDeltakerContext } from '../components/tiltak/DeltakerContext.tsx'
 import { DIALOG_URL } from '../utils/environment-utils.ts'
 
@@ -14,7 +14,7 @@ export const DeltakerPage = () => {
     <div className="max-w-313 m-auto" data-testid="page_tiltak">
       <Tilbakeknapp />
       <div className="flex flex-col gap-4 ax-xl:flex-row-reverse">
-        <ForNAVAnsatt className="xl:max-w-103 w-full" />
+        <ForNavAnsatt className="xl:max-w-103 w-full" />
         {deltaker.status.type === DeltakerStatusType.FEILREGISTRERT ? (
           <FeilregistrertInfo
             className="w-full"

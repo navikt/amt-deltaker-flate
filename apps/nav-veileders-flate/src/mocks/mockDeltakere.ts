@@ -22,8 +22,16 @@ import { lagOpplaringKategoriseringResponse } from './mockKodeverk.ts'
 dayjs.extend(duration)
 
 // Sett mockdeltaker for demo og lokalt
-export const getMockDeltaker = () =>
-  mockDeltakere().enkeltplassUtenRammeavtale_deltar
+export const getMockDeltaker = () => {
+  const deltaker = mockDeltakere().enkeltplassUtenRammeavtale_deltar
+  return {
+    ...deltaker,
+    deltakerliste: {
+      ...deltaker.deltakerliste,
+      lopenummer: '2026/1'
+    }
+  }
+}
 
 /* HVORDAN BRUKE JSON MOCK DATA
    Legg til en json test-deltaker fra dev miljø,
@@ -78,6 +86,7 @@ const lagDefaultDeltaker = (): DeltakerResponse => {
         ledetekst: ledetekst
       },
       erEnkeltplass,
+      lopenummer: erEnkeltplass ? '2026/1' : null,
       pameldingstype: Pameldingstype.TRENGER_GODKJENNING,
       oppmoteSted:
         'Fjordgata 7b, 00 Stedet. Inngangsdør rundt svingen. Oppmøte kl. 09:00. ',
