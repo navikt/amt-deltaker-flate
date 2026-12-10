@@ -35,6 +35,10 @@ export function forslagEndringsTittel(type: ForslagEndringType | EndringType) {
       return 'Endre innhold'
     case EndringType.EndrePrisinfo:
       return 'Endre pris og betalingsbetingelser'
+    case EndringType.GodkjennPrisinfoHovedvedtak:
+      return 'Opplæring godkjent'
+    case EndringType.GodkjennPrisinfoEndringsvedtak:
+      return 'Godkjent: Endre pris og betalingsbetingelser'
     case EndringType.EndreBakgrunnsinformasjon:
       return 'Endre bakgrunnsinformasjon'
     case EndringType.ReaktiverDeltakelse:
@@ -49,10 +53,7 @@ export const ulestEndringErSvarFraNav = (ulestEndring: UlestEndring) => {
   if (ulestEndring.oppdatering.type === UlestEndringType.DeltakelsesEndring) {
     return !!ulestEndring.oppdatering.endring.forslag
   }
-  if (ulestEndring.oppdatering.type === UlestEndringType.AvvistForslag) {
-    return true
-  }
-  return false
+  return ulestEndring.oppdatering.type === UlestEndringType.AvvistForslag
 }
 
 export const ulestEndringErOppdateringFraNav = (ulestEndring: UlestEndring) =>

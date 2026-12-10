@@ -14,7 +14,6 @@ import { HistorikkSoktInn } from './HistorikkSoktInn.tsx'
 import { HistorikkTiltakskoordinatorEndring } from './HistorikkTiltakskoordinatorEndring.tsx'
 import { HistorikkVedtak } from './HistorikkVedtak'
 import { HistorikkVurderingFraArrangor } from './HistorikkVurderingFraArrangor.tsx'
-import { HistorikkEnkeltplassOkonomiGodkjent } from './HistorikkEnkeltplassOkonomiGodkjent.tsx'
 
 interface Props {
   historikk: DeltakerHistorikkListe | null
@@ -73,13 +72,6 @@ const getHistorikkItem = (
       return (
         <HistorikkTiltakskoordinatorEndring
           tiltakskoordinatorEndring={historikk}
-        />
-      )
-    case HistorikkType.EnkeltplassOkonomiGodkjent:
-      return (
-        <HistorikkEnkeltplassOkonomiGodkjent
-          endringsHistorikk={historikk}
-          tiltakskode={tiltakskode}
         />
       )
   }

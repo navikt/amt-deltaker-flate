@@ -17,6 +17,7 @@ import { DeltakelseInnhold } from '../DeltakelseInnhold.tsx'
 import { EndringTypeIkon } from '../EndringTypeIkon'
 import { PrisOgBetaling } from '../PrisOgBetaling.tsx'
 import { HistorikkElement } from './HistorikkElement'
+import { HistorikkEnkeltplassOkonomiGodkjent } from './HistorikkEnkeltplassOkonomiGodkjent'
 import {
   erTilbakekaltPrisinfo,
   TilbakekaltPrisinfoEndring
@@ -27,6 +28,15 @@ interface Props {
   tiltakskode: Tiltakskode
   erEnkeltplass: boolean
 }
+
+type EndringMedDetaljer = Exclude<
+  Endring,
+  {
+    type:
+      | EndringType.GodkjennPrisinfoHovedvedtak
+      | EndringType.GodkjennPrisinfoEndringsvedtak
+  }
+>
 
 const mapEndringsType = (endringType: EndringType) => {
   switch (endringType) {
@@ -58,13 +68,16 @@ const mapEndringsType = (endringType: EndringType) => {
       return EndreDeltakelseType.ENDRE_AVSLUTNING
     case EndringType.EndrePrisinfo:
       return EndreDeltakelseType.ENDRE_PRISINFO
+    case EndringType.GodkjennPrisinfoHovedvedtak:
+    case EndringType.GodkjennPrisinfoEndringsvedtak:
+      return EndreDeltakelseType.ENDRE_PRISINFO
   }
 }
 
 export const getEndringsDetaljer = (
-  endring: Endring,
+  endring: EndringMedDetaljer,
   tiltakskode: Tiltakskode
-) => {
+): React.JSX.Element => {
   switch (endring.type) {
     case EndringType.IkkeAktuell: {
       return (
@@ -278,30 +291,42 @@ export const HistorikkEndring = ({
   tiltakskode,
   erEnkeltplass
 }: Props) => {
-  const endreDeltakelsesType = mapEndringsType(deltakerEndring.endring.type)
+  const endring = deltakerEndring.endring
+
+  if (
+    endring.type === EndringType.GodkjennPrisinfoHovedvedtak ||
+    endring.type === EndringType.GodkjennPrisinfoEndringsvedtak
+  ) {
+    return (
+      <HistorikkEnkeltplassOkonomiGodkjent
+        deltakerEndring={deltakerEndring}
+        godkjenning={endring}
+        tiltakskode={tiltakskode}
+      />
+    )
+  }
+
+  const endreDeltakelsesType = mapEndringsType(endring.type)
   const icon = <EndringTypeIkon type={endreDeltakelsesType} size={'small'} />
 
-  if (erTilbakekaltPrisinfo(deltakerEndring.endring)) {
+  if (erTilbakekaltPrisinfo(endring)) {
     return (
       <TilbakekaltPrisinfoEndring
         deltakerEndring={deltakerEndring}
         erEnkeltplass={erEnkeltplass}
         icon={icon}
-        endringsDetaljer={getEndringsDetaljer(
-          deltakerEndring.endring,
-          tiltakskode
-        )}
+        endringsDetaljer={getEndringsDetaljer(endring, tiltakskode)}
       />
     )
   }
 
   return (
     <HistorikkElement
-      tittel={getEndringsTittel(deltakerEndring.endring)}
+      tittel={getEndringsTittel(endring)}
       icon={icon}
       forslag={deltakerEndring.forslag}
     >
-      {getEndringsDetaljer(deltakerEndring.endring, tiltakskode)}
+      {getEndringsDetaljer(endring, tiltakskode)}
       <Detail className="mt-1" textColor="subtle">
         {`Endret ${formatDate(deltakerEndring.endret)} av ${deltakerEndring.endretAv} ${deltakerEndring.endretAvEnhet}.`}
       </Detail>
