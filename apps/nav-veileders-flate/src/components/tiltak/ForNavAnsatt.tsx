@@ -1,5 +1,9 @@
 import { Alert, BodyShort, Detail, Heading, LinkCard } from '@navikt/ds-react'
-import { formatDate } from 'deltaker-flate-common'
+import {
+  DeltakerStatusType,
+  erOpplaringstiltak,
+  formatDate
+} from 'deltaker-flate-common'
 import {
   TILTAKSGJENNOMFORING_LINK,
   useModiaLink
@@ -12,15 +16,34 @@ import {
 import { EndreDeltakelseKnapp } from './EndreDeltakelseKnapp.tsx'
 import { useDeltakerContext } from './DeltakerContext.tsx'
 
+const statuserMedLopenummer = [
+  DeltakerStatusType.SOKT_INN,
+  DeltakerStatusType.VURDERES,
+  DeltakerStatusType.VENTER_PA_OPPSTART,
+  DeltakerStatusType.DELTAR,
+  DeltakerStatusType.HAR_SLUTTET,
+  DeltakerStatusType.IKKE_AKTUELL,
+  DeltakerStatusType.FEILREGISTRERT,
+  DeltakerStatusType.VENTELISTE,
+  DeltakerStatusType.AVBRUTT,
+  DeltakerStatusType.FULLFORT
+]
+
 interface Props {
   className: string
 }
 
-export const ForNAVAnsatt = ({ className }: Props) => {
+export const ForNavAnsatt = ({ className }: Props) => {
   const { deltaker } = useDeltakerContext()
   const deltakerlisteId = deltaker.deltakerliste.deltakerlisteId
   const { doRedirect } = useModiaLink()
   const kanEndres = getEndreDeltakelsesValg(deltaker).length > 0
+  const lopenummer = deltaker.deltakerliste.lopenummer
+  const visLopenummer =
+    deltaker.deltakerliste.erEnkeltplass &&
+    erOpplaringstiltak(deltaker.deltakerliste.tiltakskode.kode) &&
+    statuserMedLopenummer.includes(deltaker.status.type) &&
+    lopenummer
 
   return (
     <div
@@ -29,6 +52,11 @@ export const ForNAVAnsatt = ({ className }: Props) => {
       <Heading level="2" size="medium" className="mb-4 ">
         For Nav-ansatt
       </Heading>
+      {visLopenummer && (
+        <BodyShort size="small" className="mb-4 whitespace-nowrap">
+          Løpenummer: {lopenummer}
+        </BodyShort>
+      )}
       {kanEndres ? (
         <EndreDeltakelseKnapp />
       ) : (

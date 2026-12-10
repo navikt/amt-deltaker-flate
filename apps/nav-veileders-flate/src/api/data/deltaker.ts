@@ -10,12 +10,16 @@ import {
 } from 'deltaker-flate-common'
 import { z } from 'zod'
 
+const deltakerlisteResponseSchema = deltakerlisteSchema.extend({
+  lopenummer: z.string().nullable().optional()
+})
+
 export const deltakerSchema = z.object({
   deltakerId: z.uuid(),
   fornavn: z.string(),
   mellomnavn: z.string().nullable(),
   etternavn: z.string(),
-  deltakerliste: deltakerlisteSchema,
+  deltakerliste: deltakerlisteResponseSchema,
   status: pameldingStatusSchema,
   startdato: nullableDateSchema,
   sluttdato: nullableDateSchema,
