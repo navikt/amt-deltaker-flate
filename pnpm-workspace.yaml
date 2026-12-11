@@ -22,7 +22,7 @@ catalog:
   '@navikt/ds-css': ^8.24.0
   '@navikt/ds-react': ^8.24.0
   '@navikt/ds-tailwind': ^8.24.0
-  '@navikt/nav-dekoratoren-moduler': ^4.6.1
+  '@navikt/nav-dekoratoren-moduler': ^5.0.0
   # Eksakt versjon må samsvare med Playwright-imaget i reusable-test-build.yaml.
   '@playwright/test': 1.65.2
   '@tailwindcss/postcss': 4.3.5
@@ -66,4 +66,5 @@ overrides:
 minimumReleaseAge: 10080 # 24 x 60 x 7
 
 # Unntak for manuelt oppdaterte pakker innenfor minimumReleaseAge
-minimumReleaseAgeExclude: []
+minimumReleaseAgeExclude:
+  - '@navikt/nav-dekoratoren-moduler'
