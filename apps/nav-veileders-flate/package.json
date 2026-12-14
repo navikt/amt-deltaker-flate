@@ -22,7 +22,7 @@
   "dependencies": {
     "@nais/apm": "catalog:",
     "@grafana/faro-react": "catalog:",
-    "@hookform/resolvers": "^7.0.10",
+    "@hookform/resolvers": "^7.0.12",
     "@navikt/aksel-icons": "catalog:",
     "@navikt/ds-css": "catalog:",
     "@navikt/ds-react": "catalog:",
@@ -32,7 +32,7 @@
     "msw": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.93.0",
     "react-router-dom": "catalog:",
     "uuid": "catalog:",
     "zod": "catalog:"
