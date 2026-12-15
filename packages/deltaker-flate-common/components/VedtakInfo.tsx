@@ -6,7 +6,7 @@ import {
   DeltakerStatusType,
   Oppstartstype
 } from '../model/deltaker'
-import { formatDate, harFellesOppstart } from '../utils/utils'
+import { formatDate } from '../utils/utils'
 
 interface Props {
   statusType: DeltakerStatusType
@@ -21,14 +21,12 @@ interface Props {
 export const VedtakInfo = ({
   statusType,
   statusDato,
-  oppstartstype,
   tiltakskode,
   vedtaksinformasjon,
   importertFraArena,
   className
 }: Props) => {
   const vedtaksDato =
-    harFellesOppstart(oppstartstype) &&
     statusType === DeltakerStatusType.IKKE_AKTUELL &&
     vedtaksinformasjon?.fattet === null
       ? statusDato
