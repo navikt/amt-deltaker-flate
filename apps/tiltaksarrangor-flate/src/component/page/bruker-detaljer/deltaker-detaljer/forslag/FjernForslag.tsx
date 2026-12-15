@@ -82,15 +82,10 @@ export const FjernForslag = ({
             </Dialog.Description>
 
             {isRejected(tilbakekallPromise) && (
-              <LocalAlert
-                status="error"
-                className="mt-4"
-                role="alert"
-                size="small"
-              >
+              <LocalAlert status="error" className="mt-2" size="small">
                 <LocalAlert.Header>
                   <LocalAlert.Title>
-                    Kunne ikke tilbakekalle forslaget. Prøv igjen senere.
+                    Kunne ikke tilbakekalle forslaget. Prøv igjen.
                   </LocalAlert.Title>
                 </LocalAlert.Header>
               </LocalAlert>
