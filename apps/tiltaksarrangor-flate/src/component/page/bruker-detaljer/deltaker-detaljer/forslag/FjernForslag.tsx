@@ -82,7 +82,12 @@ export const FjernForslag = ({
             </Dialog.Description>
 
             {isRejected(tilbakekallPromise) && (
-              <LocalAlert status="error" className="mt-4" role="alert">
+              <LocalAlert
+                status="error"
+                className="mt-4"
+                role="alert"
+                size="small"
+              >
                 <LocalAlert.Header>
                   <LocalAlert.Title>
                     Kunne ikke tilbakekalle forslaget. Prøv igjen senere.
