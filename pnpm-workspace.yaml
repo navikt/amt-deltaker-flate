@@ -44,14 +44,14 @@ catalog:
   husky: ^9.1.7
   jsdom: ^31.0.1
   lint-staged: ^17.7.0
-  msw: ^3.0.9
+  msw: ^3.0.10
   prettier: ^3.10.2
   react: ^19.3.1
   react-dom: ^19.3.1
   react-router-dom: ^7.18.7
   tailwindcss: ^4.3.5
   typescript: ^6.0.3
-  typescript-eslint: ^8.74.0
+  typescript-eslint: ^8.75.0
   uuid: ^14.0.3
   vite: ^8.4.1
   vitest: ^5.1.2
