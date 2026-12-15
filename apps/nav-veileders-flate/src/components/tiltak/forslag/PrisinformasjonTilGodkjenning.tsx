@@ -1,13 +1,7 @@
-import {
-  BodyLong,
-  Box,
-  Button,
-  Dialog,
-  Heading,
-  LocalAlert
-} from '@navikt/ds-react'
+import { BodyLong, Button, Dialog, Heading, LocalAlert } from '@navikt/ds-react'
 import {
   DeferredFetchState,
+  ForslagHandlinger,
   Prisinformasjon,
   PrisinformasjonTilGodkjenningForslag,
   useDeferredFetch
@@ -66,10 +60,7 @@ export const PrisinformasjonTilGodkjenning = ({
       <PrisinformasjonTilGodkjenningForslag
         prisinformasjonTilGodkjenning={prisinformasjonTilGodkjenning}
       >
-        <Box
-          className="bg-(--ax-bg-accent-moderate) p-2"
-          borderRadius="0 0 4 4"
-        >
+        <ForslagHandlinger>
           <div className="flex items-center">
             <Heading level="3" size="xsmall">
               For Nav-ansatt:
@@ -93,7 +84,7 @@ export const PrisinformasjonTilGodkjenning = ({
               Tilbakekall forslag
             </Button>
           </div>
-        </Box>
+        </ForslagHandlinger>
       </PrisinformasjonTilGodkjenningForslag>
 
       {endreModalOpen && (

@@ -45,6 +45,12 @@ interface ForslagInfoProps {
   className?: string
 }
 
+export const ForslagHandlinger = ({ children }: { children: ReactNode }) => (
+  <Box background="accent-moderate" padding="space-8" borderRadius="0 0 4 4">
+    {children}
+  </Box>
+)
+
 export function ForslagInfo({ children, className }: ForslagInfoProps) {
   return (
     <EndringerWrapper className={className ?? ''}>

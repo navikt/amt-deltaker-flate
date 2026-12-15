@@ -1,4 +1,5 @@
-import { Alert, Box, Button } from '@navikt/ds-react'
+import { Alert, Button } from '@navikt/ds-react'
+import { ForslagHandlinger } from 'deltaker-flate-common'
 import { useRef } from 'react'
 import { settSvarFraNavSomLest } from '../../../../../api/endring-api'
 import {
@@ -39,11 +40,7 @@ export const FjernEndring = ({
   }
 
   return (
-    <Box
-      background="accent-moderate"
-      className={styles.marker_som_lest_box}
-      borderRadius="0 0 4 4"
-    >
+    <ForslagHandlinger>
       <div className={styles.marker_som_lest_knapp_wrapper}>
         <Button
           size="small"
@@ -58,6 +55,6 @@ export const FjernEndring = ({
           Kunne ikke markere meldingen som lest. Prøv igjen.
         </Alert>
       )}
-    </Box>
+    </ForslagHandlinger>
   )
 }
