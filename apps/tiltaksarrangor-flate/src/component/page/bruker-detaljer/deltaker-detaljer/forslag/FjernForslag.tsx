@@ -1,5 +1,5 @@
 import { TrashIcon } from '@navikt/aksel-icons'
-import { Alert, Button, Dialog } from '@navikt/ds-react'
+import { Button, Dialog, LocalAlert } from '@navikt/ds-react'
 import { ForslagHandlinger } from 'deltaker-flate-common'
 import { useRef, useState } from 'react'
 import { tilbakekallForslag } from '../../../../../api/forslag-api'
@@ -80,10 +80,18 @@ export const FjernForslag = ({
             <Dialog.Description>
               Er du helt sikker på at du vil tilbakekalle forslaget?
             </Dialog.Description>
+
             {isRejected(tilbakekallPromise) && (
-              <Alert variant="error" role="alert">
-                Kunne ikke tilbakekalle forslaget. Prøv igjen.
-              </Alert>
+              <LocalAlert status="error" className="mt-4" role="alert">
+                <LocalAlert.Header>
+                  <LocalAlert.Title>
+                    Kunne ikke tilbakekalle forslaget. Prøv igjen senere.
+                  </LocalAlert.Title>
+                  <LocalAlert.CloseButton
+                    onClick={() => alert('Lukket alert')}
+                  />
+                </LocalAlert.Header>
+              </LocalAlert>
             )}
           </Dialog.Body>
           <Dialog.Footer>
