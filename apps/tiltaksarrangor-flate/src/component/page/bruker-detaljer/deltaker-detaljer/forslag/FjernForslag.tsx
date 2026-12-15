@@ -92,9 +92,6 @@ export const FjernForslag = ({
                   <LocalAlert.Title>
                     Kunne ikke tilbakekalle forslaget. Prøv igjen senere.
                   </LocalAlert.Title>
-                  <LocalAlert.CloseButton
-                    onClick={() => alert('Lukket alert')}
-                  />
                 </LocalAlert.Header>
               </LocalAlert>
             )}
