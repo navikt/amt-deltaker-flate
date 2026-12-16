@@ -50,3 +50,19 @@ $max-bredde: 1440px;
 .textPreWrap {
 	white-space: pre-wrap;
 }
+
+.tableContainer {
+	flex: 1 1 100%;
+	min-width: 0;
+	width: 100%;
+	max-width: 100%;
+
+	@media (min-width: 801px) {
+		flex-basis: 0;
+	}
+}
+
+.tableScroll {
+	overflow-x: auto;
+	max-width: 100%;
+}

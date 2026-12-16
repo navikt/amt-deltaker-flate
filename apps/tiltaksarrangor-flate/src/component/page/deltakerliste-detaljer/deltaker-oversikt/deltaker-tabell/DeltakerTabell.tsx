@@ -1,4 +1,5 @@
 import { Table } from '@navikt/ds-react'
+import { TabellScrollContainer } from '../../../../felles/tabell-scroll-container/TabellScrollContainer'
 import { TiltakDeltaker } from '../../../../../api/data/deltaker'
 import { Sortering } from '../../../../../utils/sortering-utils'
 import { TabellBody } from './TabellBody'
@@ -19,15 +20,17 @@ export const DeltakerTabell = ({
   sortering,
   onSortChange
 }: Props) => (
-  <Table
-    className="tabell"
-    size="small"
-    zebraStripes={true}
-    sort={sortering}
-    onSortChange={onSortChange}
-    aria-label="Deltakerliste"
-  >
-    <TabellHeader />
-    <TabellBody deltakere={deltakere} />
-  </Table>
+  <TabellScrollContainer label="Deltakerliste">
+    <Table
+      className="tabell"
+      size="small"
+      zebraStripes={true}
+      sort={sortering}
+      onSortChange={onSortChange}
+      aria-label="Deltakerliste"
+    >
+      <TabellHeader />
+      <TabellBody deltakere={deltakere} />
+    </Table>
+  </TabellScrollContainer>
 )

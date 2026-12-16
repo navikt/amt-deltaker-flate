@@ -16,7 +16,7 @@ export const Tilbakelenke = (props: TilbakelenkeProps) => {
       to={props.to}
       className={cls(styles.tilbakelenke, props.className)}
     >
-      <ChevronLeftIcon className={styles.pil} />
+      <ChevronLeftIcon className={styles.pil} aria-hidden />
       <Label as="span" size="small">
         Tilbake
       </Label>

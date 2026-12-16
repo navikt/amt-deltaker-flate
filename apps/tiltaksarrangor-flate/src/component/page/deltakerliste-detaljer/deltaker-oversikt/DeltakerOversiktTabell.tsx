@@ -8,7 +8,6 @@ import { AlertInfoMessage } from '../../../felles/alert-info-message/AlertInfoMe
 import { useKoordinatorFilterContext } from '../store/KoordinatorFilterContextProvider'
 import { DeltakerTabell } from './deltaker-tabell/DeltakerTabell'
 import { sorterDeltakere } from './deltaker-tabell/sortering'
-import styles from './DeltakerOversiktTabell.module.scss'
 import { IngenDeltakereAlertstripe } from './IngenDeltakereAlertstripe'
 
 interface DeltakerOversiktTabellProps {
@@ -51,7 +50,7 @@ export const DeltakerOversiktTabell = (props: DeltakerOversiktTabellProps) => {
   }
 
   return (
-    <div className={styles.tableWrapper}>
+    <div className={globalStyles.tableContainer}>
       <AlertInfoMessage />
 
       {deltakere.length === 0 ? (

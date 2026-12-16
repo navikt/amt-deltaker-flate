@@ -36,13 +36,13 @@ export const App = () => {
   }, [roller])
 
   return (
-    <>
+    <main id="maincontent" tabIndex={-1}>
       <Header isLoggedIn={isLoggedIn} />
-      <main id="maincontent" role="main" tabIndex={-1}>
+      <div>
         {isNotStartedOrPending(fetchMineRollerPromise) && <SpinnerPage />}
         {isRejected(fetchMineRollerPromise) && <ErrorPage />}
         {isLoggedIn && <AppRoutes roller={roller} />}
-      </main>
-    </>
+      </div>
+    </main>
   )
 }

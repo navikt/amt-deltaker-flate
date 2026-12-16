@@ -11,6 +11,7 @@ import { TabellBodyVeileder } from './TabellBodyVeileder'
 import { filtrerDeltakerliste } from '../../../utils/filtrering-utils'
 import { useVeilederFilterContext } from './store/VeilederFilterContextProvider'
 import { AlertInfoMessage } from '../../felles/alert-info-message/AlertInfoMessage'
+import { TabellScrollContainer } from '../../felles/tabell-scroll-container/TabellScrollContainer'
 
 interface MineDeltakereTabellProps {
   mineDeltakere: VeiledersDeltaker[]
@@ -58,23 +59,25 @@ export const MineDeltakereTabell = (props: MineDeltakereTabellProps) => {
   }
 
   return (
-    <div>
+    <div className={globalStyles.tableContainer}>
       <AlertInfoMessage />
 
       {mineDeltakere.length === 0 ? (
         <IngenDeltakere />
       ) : (
         <>
-          <Table
-            className="tabell"
-            zebraStripes={true}
-            sort={deltakerSortering}
-            onSortChange={handleOnSortChange}
-            aria-label="Deltakere på tiltaksgjennomføring"
-          >
-            <TabellHeaderVeileder />
-            <TabellBodyVeileder brukere={deltakereBearbeidet} />
-          </Table>
+          <TabellScrollContainer label="Deltakere på tiltaksgjennomføring">
+            <Table
+              className="tabell"
+              zebraStripes={true}
+              sort={deltakerSortering}
+              onSortChange={handleOnSortChange}
+              aria-label="Deltakere på tiltaksgjennomføring"
+            >
+              <TabellHeaderVeileder />
+              <TabellBodyVeileder brukere={deltakereBearbeidet} />
+            </Table>
+          </TabellScrollContainer>
           <div
             aria-live="polite"
             aria-atomic="true"
