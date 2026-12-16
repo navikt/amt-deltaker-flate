@@ -85,14 +85,14 @@ describe('ArrangorValg', () => {
       ).not.toBeInTheDocument()
     })
 
-    it('lar ikke søkestrengen være lengre enn 50 tegn', async () => {
+    it('lar ikke søkestrengen være lengre enn 80 tegn', async () => {
       const user = userEvent.setup()
       renderArrangorValg()
 
       const input = screen.getByLabelText('Tiltaksarrangør - underenhet')
-      await user.type(input, 'a'.repeat(51))
+      await user.type(input, 'a'.repeat(81))
 
-      expect(input).toHaveValue('a'.repeat(50))
+      expect(input).toHaveValue('a'.repeat(80))
     })
   })
 

@@ -5,7 +5,7 @@ import { sokUnderenhet } from '../api/api-enkeltplass'
 
 // Søk etter org i Brønnøysundregisteret
 
-export const ARRANGOR_SOK_MAX_TEGN = 50
+export const ARRANGOR_SOK_MAX_TEGN = 80
 
 export function useSokBrregUnderenhet(sokestreng: string, enhetId: string) {
   const begrensetSokestreng = sokestreng.slice(0, ARRANGOR_SOK_MAX_TEGN)

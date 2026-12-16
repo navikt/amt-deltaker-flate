@@ -29,8 +29,8 @@ describe('useSokBrregUnderenhet', () => {
     vi.mocked(sokUnderenhet).mockResolvedValue([])
   })
 
-  it('søker med en søkestreng på 50 tegn', async () => {
-    const sokestreng = 'a'.repeat(50)
+  it('søker med en søkestreng på 80 tegn', async () => {
+    const sokestreng = 'a'.repeat(80)
 
     renderSokHook(sokestreng)
 
@@ -39,14 +39,14 @@ describe('useSokBrregUnderenhet', () => {
     })
   })
 
-  it('søker med maksimalt 50 tegn når søkestrengen er lengre', async () => {
-    const sokestreng = 'a'.repeat(51)
+  it('søker med maksimalt 80 tegn når søkestrengen er lengre', async () => {
+    const sokestreng = 'a'.repeat(81)
 
     renderSokHook(sokestreng)
 
     await waitFor(() => {
       expect(sokUnderenhet).toHaveBeenCalledWith(
-        sokestreng.slice(0, 50),
+        sokestreng.slice(0, 80),
         '0101'
       )
     })
