@@ -46,6 +46,14 @@ const click = () => {
   button.click()
 }
 
+const getButton = (text: string) => {
+  const button = Array.from(document.querySelectorAll('button')).find((it) =>
+    it.textContent?.includes(text)
+  )
+  if (!button) throw new Error(`Expected button: ${text}`)
+  return button
+}
+
 describe('Sending til Nav', () => {
   it('hindrer samtidige innsendinger før neste rendring', async () => {
     const send = vi.fn(() => new Promise<void>(() => {}))
@@ -172,6 +180,8 @@ describe.each([
   {
     name: 'Markering som lest',
     request: api.markerSomLest,
+    prepare: async () => {},
+    action: () => getButton('Marker som lest'),
     errorMessage: 'Kunne ikke markere meldingen som lest. Prøv igjen.',
     element: (onSuccess: () => void) => (
       <FjernEndring
@@ -184,6 +194,10 @@ describe.each([
   {
     name: 'Tilbakekalling av forslag',
     request: api.tilbakekall,
+    prepare: async () => {
+      await act(async () => getButton('Tilbakekall forslaget').click())
+    },
+    action: () => getButton('Ja, tilbakekall'),
     errorMessage: 'Kunne ikke tilbakekalle forslaget. Prøv igjen.',
     element: (onSuccess: () => void) => (
       <FjernForslag
@@ -193,18 +207,19 @@ describe.each([
       />
     )
   }
-])('$name', ({ request, errorMessage, element }) => {
+])('$name', ({ request, prepare, action, errorMessage, element }) => {
   it('hindrer samtidige forespørsler', async () => {
     request.mockImplementation(() => new Promise(() => {}))
     await render(element(vi.fn()))
+    await prepare()
 
     await act(async () => {
-      click()
-      click()
+      action().click()
+      action().click()
     })
 
     expect(request).toHaveBeenCalledTimes(1)
-    expect(container.querySelector('button')?.disabled).toBe(true)
+    expect(action().disabled).toBe(true)
   })
 
   it('viser feil og tillater et vellykket nytt forsøk', async () => {
@@ -213,17 +228,65 @@ describe.each([
       .mockResolvedValueOnce(undefined)
     const onSuccess = vi.fn()
     await render(element(onSuccess))
+    await prepare()
 
-    await act(async () => click())
-    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+    await act(async () => action().click())
+    expect(document.querySelector('[role="alert"]')?.textContent).toContain(
       errorMessage
     )
     expect(onSuccess).not.toHaveBeenCalled()
 
-    await act(async () => click())
+    await act(async () => action().click())
     expect(request).toHaveBeenCalledTimes(2)
     expect(onSuccess).toHaveBeenCalledTimes(1)
-    expect(container.querySelector('[role="alert"]')).toBeNull()
+    expect(document.querySelector('[role="alert"]')).toBeNull()
+  })
+})
+
+describe('Bekreftelse av tilbakekalling', () => {
+  const renderForslag = () =>
+    render(
+      <FjernForslag
+        deltakerId="deltaker"
+        forslagId="forslag"
+        onTilbakekalt={vi.fn()}
+      />
+    )
+
+  it('åpner dialog uten å tilbakekalle og lar brukeren avbryte', async () => {
+    await renderForslag()
+    await act(async () => getButton('Tilbakekall forslaget').click())
+
+    expect(
+      document.querySelector('[role="alertdialog"]')?.textContent
+    ).toContain('Er du helt sikker på at du vil tilbakekalle forslaget?')
+    expect(api.tilbakekall).not.toHaveBeenCalled()
+
+    await act(async () => getButton('Nei, avbryt').click())
+    expect(document.querySelector('[role="alertdialog"]')).toBeNull()
+    expect(api.tilbakekall).not.toHaveBeenCalled()
+  })
+
+  it('lukker dialogen etter bekreftet tilbakekalling', async () => {
+    api.tilbakekall.mockResolvedValue(undefined)
+    await renderForslag()
+    await act(async () => getButton('Tilbakekall forslaget').click())
+    await act(async () => getButton('Ja, tilbakekall').click())
+
+    expect(api.tilbakekall).toHaveBeenCalledWith('deltaker', 'forslag')
+    expect(document.querySelector('[role="alertdialog"]')).toBeNull()
+  })
+
+  it('fjerner gammel feil når dialogen åpnes igjen', async () => {
+    api.tilbakekall.mockRejectedValue(new Error('Request failed'))
+    await renderForslag()
+    await act(async () => getButton('Tilbakekall forslaget').click())
+    await act(async () => getButton('Ja, tilbakekall').click())
+    expect(document.querySelector('[role="alert"]')).not.toBeNull()
+
+    await act(async () => getButton('Nei, avbryt').click())
+    await act(async () => getButton('Tilbakekall forslaget').click())
+    expect(document.querySelector('[role="alert"]')).toBeNull()
   })
 })
 

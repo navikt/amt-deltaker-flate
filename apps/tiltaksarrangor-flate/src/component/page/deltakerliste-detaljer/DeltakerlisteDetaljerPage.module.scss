@@ -28,6 +28,7 @@
 
 .infoSection {
 	width: 20rem;
+	max-width: 100%;
     @media (min-width: 801px) {
         max-width: 280px;
     }

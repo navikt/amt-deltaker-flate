@@ -1,6 +1,7 @@
-import { XMarkIcon } from '@navikt/aksel-icons'
-import { Alert, Button, Tooltip } from '@navikt/ds-react'
-import { useRef } from 'react'
+import { TrashIcon } from '@navikt/aksel-icons'
+import { Button, Dialog, LocalAlert } from '@navikt/ds-react'
+import { ForslagHandlinger } from 'deltaker-flate-common'
+import { useRef, useState } from 'react'
 import { tilbakekallForslag } from '../../../../../api/forslag-api'
 import {
   isPending,
@@ -22,6 +23,7 @@ export const FjernForslag = ({
   onTilbakekalt
 }: Props) => {
   const tilbakekallPromise = usePromise<void>()
+  const [tilbakekallDialogOpen, setTilbakekallDialogOpen] = useState(false)
   // Ref-en låser handlingen umiddelbart, før React rekker å vise loading.
   // Låsen frigjøres i finally, slik at brukeren kan prøve igjen etter feil.
   const tilbakekallingUnderveisRef = useRef(false)
@@ -34,7 +36,10 @@ export const FjernForslag = ({
 
     tilbakekallPromise.setPromise(
       tilbakekallForslag(deltakerId, forslagId)
-        .then(() => onTilbakekalt(forslagId))
+        .then(() => {
+          setTilbakekallDialogOpen(false)
+          onTilbakekalt(forslagId)
+        })
         .finally(() => {
           tilbakekallingUnderveisRef.current = false
         })
@@ -42,25 +47,73 @@ export const FjernForslag = ({
   }
 
   return (
-    <>
-      <Tooltip content="Tilbakekall forslag" className={styles.tooltip}>
-        <Button
-          icon={<XMarkIcon aria-hidden />}
-          loading={
-            isPending(tilbakekallPromise) || isResolved(tilbakekallPromise)
-          }
-          variant="tertiary"
-          size="small"
-          onClick={handleClick}
-          className={styles.closeButton}
-          aria-label="Tilbakekall forslag"
-        />
-      </Tooltip>
-      {isRejected(tilbakekallPromise) && (
-        <Alert variant="error" role="alert">
-          Kunne ikke tilbakekalle forslaget. Prøv igjen.
-        </Alert>
-      )}
-    </>
+    <ForslagHandlinger>
+      <Dialog
+        open={tilbakekallDialogOpen}
+        onOpenChange={(open) => {
+          if (tilbakekallingUnderveisRef.current) return
+          if (open) tilbakekallPromise.reset()
+          setTilbakekallDialogOpen(open)
+        }}
+      >
+        <div className={styles.marker_som_lest_knapp_wrapper}>
+          <Dialog.Trigger>
+            <Button
+              icon={<TrashIcon aria-hidden />}
+              variant="secondary"
+              size="small"
+              disabled={isResolved(tilbakekallPromise)}
+            >
+              Tilbakekall forslaget
+            </Button>
+          </Dialog.Trigger>
+        </div>
+        <Dialog.Popup
+          width="small"
+          role="alertdialog"
+          closeOnOutsideClick={false}
+        >
+          <Dialog.Header withClosebutton={false}>
+            <Dialog.Title>Tilbakekall forslag</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>
+            <Dialog.Description>
+              Er du helt sikker på at du vil tilbakekalle forslaget?
+            </Dialog.Description>
+
+            {isRejected(tilbakekallPromise) && (
+              <LocalAlert status="error" className="mt-2" size="small">
+                <LocalAlert.Header>
+                  <LocalAlert.Title>
+                    Kunne ikke tilbakekalle forslaget. Prøv igjen.
+                  </LocalAlert.Title>
+                </LocalAlert.Header>
+              </LocalAlert>
+            )}
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.CloseTrigger>
+              <Button
+                variant="secondary"
+                data-color="neutral"
+                size="small"
+                disabled={isPending(tilbakekallPromise)}
+              >
+                Nei, avbryt
+              </Button>
+            </Dialog.CloseTrigger>
+            <Button
+              variant="primary"
+              data-color="danger"
+              size="small"
+              loading={isPending(tilbakekallPromise)}
+              onClick={handleClick}
+            >
+              Ja, tilbakekall
+            </Button>
+          </Dialog.Footer>
+        </Dialog.Popup>
+      </Dialog>
+    </ForslagHandlinger>
   )
 }

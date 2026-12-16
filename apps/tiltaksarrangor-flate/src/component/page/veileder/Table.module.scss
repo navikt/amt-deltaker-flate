@@ -2,6 +2,7 @@
 
 .sticky {
   position: sticky;
-  top: 0;
+  top: var(--table-header-top, 0px);
+  z-index: 1;
   background-color: colors.$navWhiteRaised;
 }

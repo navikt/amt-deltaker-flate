@@ -99,7 +99,6 @@ const getSendteForslag = (
     return (
       <EndringPanel
         key={it.id}
-        erAktivtForslag
         endringType={it.endring.type}
         forslagStatusType={it.status.type}
         fjernEndring={

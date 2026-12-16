@@ -8,7 +8,7 @@ export const OpprettPameldingPage = () => {
   const { deltaker } = useDeltakerContext()
 
   return (
-    <div className="md:m-auto m-4 max-w-190" data-testid="page_kladd">
+    <div className="md:m-auto m-4 pb-8 max-w-190" data-testid="page_kladd">
       <Tilbakeknapp />
       <PameldingHeader
         deltakerStatus={deltaker.status}
@@ -17,7 +17,7 @@ export const OpprettPameldingPage = () => {
       />
 
       <PameldingFormContextProvider>
-        <PameldingForm className="mt-4 p-4 ax-md:p-8 bg-(--ax-bg-default)" />
+        <PameldingForm className="mt-4 p-4 ax-md:p-8 rounded-(--ax-radius-8) bg-(--ax-bg-default)" />
       </PameldingFormContextProvider>
     </div>
   )

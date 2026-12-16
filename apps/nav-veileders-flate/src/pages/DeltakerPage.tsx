@@ -14,7 +14,7 @@ export const DeltakerPage = () => {
     <div className="max-w-313 m-auto" data-testid="page_tiltak">
       <Tilbakeknapp />
       <div className="flex flex-col gap-4 ax-xl:flex-row-reverse">
-        <ForNavAnsatt className="xl:max-w-103 w-full" />
+        <ForNavAnsatt className="xl:max-w-103 w-full rounded-(--ax-radius-8)" />
         {deltaker.status.type === DeltakerStatusType.FEILREGISTRERT ? (
           <FeilregistrertInfo
             className="w-full"

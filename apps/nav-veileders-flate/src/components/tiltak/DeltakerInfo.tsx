@@ -61,7 +61,7 @@ export const DeltakerInfo = ({ className }: Props) => {
 
   return (
     <div
-      className={`bg-(--ax-bg-default) px-12 py-4 max-ax-md:px-4 ${className}`}
+      className={`bg-(--ax-bg-default) rounded-(--ax-radius-8) mb-8 px-12 py-4 max-ax-md:px-4 ${className}`}
     >
       <Heading level="1" size="large">
         {tiltakOgStedTekst}

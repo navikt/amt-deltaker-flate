@@ -18,7 +18,6 @@ export interface Props {
   tittel?: string
   forslagStatusType?: ForslagStatusType
   endringType?: EndringType | ForslagEndringType
-  erAktivtForslag?: boolean
   ulestEndringType?: UlestEndringType
   nyNavVeileder?: boolean
 }
@@ -29,7 +28,6 @@ export const EndringPanel = ({
   fjernEndring,
   forslagStatusType,
   endringType,
-  erAktivtForslag,
   ulestEndringType,
   nyNavVeileder
 }: Props) => {
@@ -56,13 +54,12 @@ export const EndringPanel = ({
               )}
             </Heading>
             {forslagStatusType && <ForslagStatusTag type={forslagStatusType} />}
-            {erAktivtForslag && fjernEndring}
           </div>
           {children}
         </VStack>
       </HGrid>
 
-      {!erAktivtForslag && fjernEndring}
+      {fjernEndring}
     </EndringerBox>
   )
 }

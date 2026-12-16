@@ -9,7 +9,7 @@ export const OpprettEnkeltplassPameldingPage = () => {
 
   return (
     <div
-      className="md:m-auto m-4 max-w-190"
+      className="md:m-auto m-4 pb-8 max-w-190"
       data-testid="page_kladd_enkeltplass"
     >
       <Tilbakeknapp />
@@ -22,7 +22,7 @@ export const OpprettEnkeltplassPameldingPage = () => {
       </Tag>
 
       <PameldingFormContextProvider>
-        <PameldingEnkeltplassForm className="mt-4 p-4 ax-md:p-8 bg-(--ax-bg-default)" />
+        <PameldingEnkeltplassForm className="mt-4 p-4 ax-md:p-8 rounded-(--ax-radius-8) bg-(--ax-bg-default)" />
       </PameldingFormContextProvider>
     </div>
   )
