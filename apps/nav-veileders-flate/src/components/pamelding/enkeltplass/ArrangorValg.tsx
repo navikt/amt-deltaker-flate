@@ -3,7 +3,10 @@ import { useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useAppContext } from '../../../AppContext'
 import { ArrangorEnhetResponse } from '../../../api/data/arrangorSok'
-import { useSokBrregUnderenhet } from '../../../hooks/useSokBrregUnderenhet'
+import {
+  ARRANGOR_SOK_MAX_TEGN,
+  useSokBrregUnderenhet
+} from '../../../hooks/useSokBrregUnderenhet'
 import { PameldingEnkeltplassFormValues } from '../../../model/PameldingEnkeltplassFormValues'
 import { usePameldingFormContext } from '../PameldingFormContext'
 import { useDeltakerContext } from '../../tiltak/DeltakerContext'
@@ -55,6 +58,7 @@ export const ArrangorValg = () => {
             selectedOptions={getSelectedOptions(field.value)}
             ref={field.ref}
             size="small"
+            maxLength={ARRANGOR_SOK_MAX_TEGN}
             onChange={setSokArrangor}
             error={errors.arrangorUnderenhet?.message}
             filteredOptions={arrangorUnderenhetOptions}

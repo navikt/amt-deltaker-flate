@@ -84,6 +84,16 @@ describe('ArrangorValg', () => {
         screen.queryByRole('option', { selected: true })
       ).not.toBeInTheDocument()
     })
+
+    it('lar ikke søkestrengen være lengre enn 50 tegn', async () => {
+      const user = userEvent.setup()
+      renderArrangorValg()
+
+      const input = screen.getByLabelText('Tiltaksarrangør - underenhet')
+      await user.type(input, 'a'.repeat(51))
+
+      expect(input).toHaveValue('a'.repeat(50))
+    })
   })
 
   describe('interaksjoner', () => {
