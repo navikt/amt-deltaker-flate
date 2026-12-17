@@ -5,7 +5,7 @@ import {
   logError,
   logServerError
 } from 'deltaker-flate-common'
-import { API_URL } from '../utils/environment-utils'
+import { API_URL, isLocal } from '../utils/environment-utils'
 import { DeltakerDetaljer, deltakerDetaljerSchema } from './data/deltaker.ts'
 import {
   Deltaker,
@@ -49,7 +49,7 @@ export const getDeltakerlisteDetaljer = async (
       try {
         return deltakerlisteDetaljerSchema.parse(json)
       } catch (error) {
-        if (error instanceof ZodError) {
+        if (error instanceof ZodError && isLocal) {
           logError('ZodError', error.issues)
         } else {
           logError(
@@ -98,7 +98,7 @@ export const getDeltakere = async (
     try {
       return deltakereSchema.parse(await response.json())
     } catch (error) {
-      if (error instanceof ZodError) {
+      if (error instanceof ZodError && isLocal) {
         logError('ZodError', error.issues)
       } else {
         logError(
@@ -137,7 +137,7 @@ export const getDeltakerStatusCounts = async (
     try {
       return deltakerFilterCountsSchema.parse(await response.json())
     } catch (error) {
-      if (error instanceof ZodError) {
+      if (error instanceof ZodError && isLocal) {
         logError('ZodError', error.issues)
       } else {
         logError(
@@ -181,7 +181,7 @@ export const getDeltaker = async (
       try {
         return deltakerDetaljerSchema.parse(json)
       } catch (error) {
-        if (error instanceof ZodError) {
+        if (error instanceof ZodError && isLocal) {
           logError('ZodError', error.issues)
         } else {
           logError(
@@ -223,8 +223,8 @@ export const getDeltakerHistorikk = async (
       try {
         return deltakerHistorikkListeSchema.parse(json)
       } catch (error) {
-        logError('Kunne ikke parse deltakerHistorikkListeSchema:', error)
-        if (error instanceof ZodError) {
+        logError('Kunne ikke parse deltakerHistorikkListeSchema:')
+        if (error instanceof ZodError && isLocal) {
           logError('Issue', error.issues)
         }
         throw new Error(
@@ -289,7 +289,7 @@ export async function delDeltakereMedArrangor(
     try {
       return deltakereSchema.parse(await response.json())
     } catch (error) {
-      if (error instanceof ZodError) {
+      if (error instanceof ZodError && isLocal) {
         logError('ZodError', error.issues)
       } else {
         logError(
@@ -326,7 +326,7 @@ export async function tildelPlass(
     try {
       return deltakereSchema.parse(await response.json())
     } catch (error) {
-      if (error instanceof ZodError) {
+      if (error instanceof ZodError && isLocal) {
         logError('ZodError', error.issues)
       } else {
         logError(
@@ -363,7 +363,7 @@ export async function settDeltakerePaVenteliste(
     try {
       return deltakereSchema.parse(await response.json())
     } catch (error) {
-      if (error instanceof ZodError) {
+      if (error instanceof ZodError && isLocal) {
         logError('ZodError', error.issues)
       } else {
         logError(
@@ -406,7 +406,7 @@ export async function giAvslag(
     try {
       return deltakerSchema.parse(await response.json())
     } catch (error) {
-      if (error instanceof ZodError) {
+      if (error instanceof ZodError && isLocal) {
         logError('ZodError', error.issues)
       } else {
         logError(

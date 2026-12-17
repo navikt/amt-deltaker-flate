@@ -61,7 +61,7 @@ const AlternativValg = ({ alternativ }: { alternativ: KodeverkContainer }) => {
       } else {
         logError(
           'Uventet type verdigruppe-søk: kun sertifiseringer støttes',
-          alternativ
+          alternativ.visningsnavn
         )
         return null
       }

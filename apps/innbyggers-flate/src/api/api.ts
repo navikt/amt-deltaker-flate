@@ -5,7 +5,7 @@ import {
   logServerError
 } from 'deltaker-flate-common'
 import { ZodError } from 'zod'
-import { API_URL } from '../utils/environment-utils'
+import { API_URL, isLocal } from '../utils/environment-utils'
 import { DeltakerResponse, deltakerSchema } from './data/deltaker'
 
 const APP_NAME = 'amt-deltaker-innbyggers-flate'
@@ -77,8 +77,8 @@ export const getHistorikk = async (
       try {
         return deltakerHistorikkListeSchema.parse(json)
       } catch (error) {
-        logError('Kunne ikke parse deltakerHistorikkListeSchema:', error)
-        if (error instanceof ZodError) {
+        logError('Kunne ikke parse deltakerHistorikkListeSchema:')
+        if (error instanceof ZodError && isLocal) {
           logError('Issue', error.issues)
         }
         throw new Error(
@@ -92,8 +92,8 @@ const parseDeltakelse = (json: string): DeltakerResponse => {
   try {
     return deltakerSchema.parse(json)
   } catch (error) {
-    logError('Kunne ikke parse deltakerSchema:', error)
-    if (error instanceof ZodError) {
+    logError('Kunne ikke parse deltakerSchema:')
+    if (error instanceof ZodError && isLocal) {
       logError('Issue', error.issues)
     }
     throw new Error('Kunne ikke laste inn påmeldingen. Prøv igjen senere')

@@ -106,8 +106,8 @@ export const getKodeverk = async (
     .then((json) => {
       try {
         return kodeverkResponseSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse kodeverkResponseSchema:', error)
+      } catch {
+        logError('Kunne ikke parse kodeverkResponseSchema:')
         throw new Error('Kunne ikke hente kodeverk. Prøv igjen senere.')
       }
     })

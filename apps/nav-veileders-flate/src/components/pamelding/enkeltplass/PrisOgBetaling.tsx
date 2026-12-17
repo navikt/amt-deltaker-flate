@@ -75,8 +75,9 @@ export const PrisOgBetaling = ({
           className="mt-2 -mb-4"
         >
           Valget kan ikke endres etter at det er fattet vedtak om tiltaksplass.
-          Har du valgt feil, må du endre deltakelsen til «Ikke aktuell» og
-          registrere opplæringen på nytt.
+          Har du valgt feil, må du avslutte deltakelsen. Velg deretter «Nei,
+          personen har ikke deltatt». Statusen endres da til «Ikke aktuell», og
+          du kan registrere opplæringen på nytt.
         </ReadMore>
       )}
       <Controller
