@@ -5,7 +5,7 @@ import {
   logServerError
 } from 'deltaker-flate-common'
 import { ZodError } from 'zod'
-import { API_URL } from '../utils/environment-utils.ts'
+import { API_URL, isLocal } from '../utils/environment-utils.ts'
 import { DeltakerRequest } from './data/deltaker-request.ts'
 import {
   AvsluttDeltakelseRequest,
@@ -219,9 +219,9 @@ export const endreDeltakelseReaktiver = (
     .then((json) => {
       try {
         return deltakerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse pameldingSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse pameldingSchema:')
+        throw new Error('Kunne ikke lese responsen')
       }
     })
 }
@@ -593,8 +593,8 @@ export const getHistorikk = async (
       try {
         return deltakerHistorikkListeSchema.parse(json)
       } catch (error) {
-        logError('Kunne ikke parse deltakerHistorikkListeSchema:', error)
-        if (error instanceof ZodError) {
+        logError('Kunne ikke parse deltakerHistorikkListeSchema:')
+        if (error instanceof ZodError && isLocal) {
           logError('Issue', error.issues)
         }
         throw new Error('Kunne ikke laste inn endringene. Prøv igjen senere')

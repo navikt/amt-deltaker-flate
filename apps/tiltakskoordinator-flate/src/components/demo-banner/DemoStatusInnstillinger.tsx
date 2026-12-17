@@ -33,9 +33,9 @@ export const endreMockOppstartstype = (
     .then((json) => {
       try {
         return deltakerlisteDetaljerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse deltakerlisteDetaljerSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse deltakerlisteDetaljerSchema:')
+        throw new Error('Kunne ikke parse deltakerlisteDetaljerSchema')
       }
     })
 }
@@ -57,9 +57,9 @@ export const endreMockPameldingstype = (
     .then((json) => {
       try {
         return deltakerlisteDetaljerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse deltakerSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse deltakerlisteDetaljerSchema:')
+        throw new Error('Kunne ikke parse deltakerlisteDetaljerSchema')
       }
     })
 }

@@ -8,8 +8,8 @@ export const ERROR_PERSONIDENT =
 export const parsePamelding = (json: string): DeltakerResponse => {
   try {
     return deltakerSchema.parse(json)
-  } catch (error) {
-    logError('Kunne ikke parse pameldingSchema:', error)
+  } catch {
+    logError('Kunne ikke parse pameldingSchema:')
     throw new Error('Kunne ikke laste inn påmeldingen. Prøv igjen senere')
   }
 }

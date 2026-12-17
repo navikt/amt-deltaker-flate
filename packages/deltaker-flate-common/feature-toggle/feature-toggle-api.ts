@@ -18,8 +18,8 @@ export const fetchToggles = (baseUrl: string): Promise<FeatureToggles> => {
   })
     .then((response) => response.json())
     .then(featureToggleSchema.parse)
-    .catch((error) => {
-      logError('Kunne ikke parse featureToggleSchema:', error)
+    .catch(() => {
+      logError('Kunne ikke parse featureToggleSchema:')
       throw new Error('Kunne ikke parse featureToggleSchema')
     })
 }

@@ -33,9 +33,9 @@ export const endreMockTiltakskode = (
     .then((json) => {
       try {
         return deltakerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse deltakerSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse deltakerSchema:')
+        throw new Error('Kunne ikke lese responsen')
       }
     })
 }
@@ -57,9 +57,9 @@ export const endreMockDeltakelseStatus = (
     .then((json) => {
       try {
         return deltakerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse deltakerSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse deltakerSchema:')
+        throw new Error('Kunne ikke lese responsen')
       }
     })
 }
@@ -81,9 +81,9 @@ export const endreMockOppstartstype = (
     .then((json) => {
       try {
         return deltakerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse deltakerSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse deltakerSchema:')
+        throw new Error('Kunne ikke lese responsen')
       }
     })
 }
@@ -105,9 +105,9 @@ export const endreMockPameldingstype = (
     .then((json) => {
       try {
         return deltakerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse deltakerSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse deltakerSchema:')
+        throw new Error('Kunne ikke lese responsen')
       }
     })
 }
@@ -128,9 +128,9 @@ export const endreMockEnkeltplass = (
     .then((json) => {
       try {
         return deltakerSchema.parse(json)
-      } catch (error) {
-        logError('Kunne ikke parse deltakerSchema:', error)
-        throw error
+      } catch {
+        logError('Kunne ikke parse deltakerSchema:')
+        throw new Error('Kunne ikke lese responsen')
       }
     })
 }
