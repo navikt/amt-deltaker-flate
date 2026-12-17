@@ -1,8 +1,12 @@
 import { ChevronRightCircleFillIcon } from '@navikt/aksel-icons'
 import { BodyLong, BodyShort, Detail, ReadMore } from '@navikt/ds-react'
 import type { Tiltakskode } from '../../model/deltaker'
-import type { DeltakerHistorikk, Vedtak } from '../../model/deltakerHistorikk'
-import { HistorikkType } from '../../model/forslag'
+import type {
+  DeltakerEndring,
+  Endring,
+  Vedtak
+} from '../../model/deltakerHistorikk'
+import { EndringType } from '../../model/deltakerHistorikk'
 import { formatDate } from '../../utils/utils'
 import { DeltakelseInnhold } from '../DeltakelseInnhold'
 import { DeltakelsesmengdeBodyLongSection } from '../DeltakelsesmengdeHistorikkVisning'
@@ -10,19 +14,21 @@ import { PrisOgBetaling } from '../PrisOgBetaling'
 import { HistorikkElement } from './HistorikkElement'
 
 interface Props {
-  endringsHistorikk: Extract<
-    DeltakerHistorikk,
-    { type: HistorikkType.EnkeltplassOkonomiGodkjent }
+  deltakerEndring: DeltakerEndring
+  godkjenning: Extract<
+    Endring,
+    { type: EndringType.GodkjennPrisinfoHovedvedtak }
   >
   tiltakskode: Tiltakskode
 }
 
 export const HistorikkOpplaringGodkjent = ({
-  endringsHistorikk,
+  deltakerEndring,
+  godkjenning,
   tiltakskode
 }: Props) => {
-  const { endretAv, endretAvEnhet, endret, prisinformasjon, vedtaksdetaljer } =
-    endringsHistorikk
+  const { endretAv, endretAvEnhet, endret } = deltakerEndring
+  const { prisinformasjon, vedtak } = godkjenning
 
   return (
     <HistorikkElement
@@ -48,25 +54,10 @@ export const HistorikkOpplaringGodkjent = ({
         className="mt-2"
         header="Søknaden som ble godkjent"
       >
-        {vedtaksdetaljer ? (
-          <EnkeltplassVedtaksdetaljer
-            vedtak={vedtaksdetaljer}
-            tiltakskode={tiltakskode}
-          />
-        ) : (
-          <BodyLong size="small">
-            Detaljene i vedtaket er ikke tilgjengelige for denne godkjenningen.
-          </BodyLong>
-        )}
+        <EnkeltplassVedtaksdetaljer vedtak={vedtak} tiltakskode={tiltakskode} />
         <BodyLong size="small" weight="semibold" className="mt-2">
           Pris og betalingsbetingelser
         </BodyLong>
-        {!prisinformasjon && (
-          <BodyLong size="small">
-            Historisk prisinformasjon er ikke tilgjengelig for denne
-            godkjenningen.
-          </BodyLong>
-        )}
         <PrisOgBetaling
           prisinformasjon={prisinformasjon}
           headinglevel="3"

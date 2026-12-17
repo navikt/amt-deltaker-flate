@@ -1,31 +1,43 @@
 import type { Tiltakskode } from '../../model/deltaker'
-import type { DeltakerHistorikk } from '../../model/deltakerHistorikk'
-import { HistorikkType } from '../../model/forslag'
+import type { DeltakerEndring, Endring } from '../../model/deltakerHistorikk'
+import { EndringType } from '../../model/deltakerHistorikk'
 import { HistorikkOpplaringGodkjent } from './HistorikkOpplaringGodkjent'
 import { HistorikkPrisOgBetalingGodkjent } from './HistorikkPrisOgBetalingGodkjent'
 
+type GodkjentPrisinfo = Extract<
+  Endring,
+  {
+    type:
+      | EndringType.GodkjennPrisinfoHovedvedtak
+      | EndringType.GodkjennPrisinfoEndringsvedtak
+  }
+>
+
 interface Props {
-  endringsHistorikk: Extract<
-    DeltakerHistorikk,
-    { type: HistorikkType.EnkeltplassOkonomiGodkjent }
-  >
+  deltakerEndring: DeltakerEndring
+  godkjenning: GodkjentPrisinfo
   tiltakskode: Tiltakskode
 }
 
 export const HistorikkEnkeltplassOkonomiGodkjent = ({
-  endringsHistorikk,
+  deltakerEndring,
+  godkjenning,
   tiltakskode
 }: Props) => {
-  if (endringsHistorikk.erForsteGodkjenning) {
+  if (godkjenning.type === EndringType.GodkjennPrisinfoHovedvedtak) {
     return (
       <HistorikkOpplaringGodkjent
-        endringsHistorikk={endringsHistorikk}
+        deltakerEndring={deltakerEndring}
+        godkjenning={godkjenning}
         tiltakskode={tiltakskode}
       />
     )
   }
 
   return (
-    <HistorikkPrisOgBetalingGodkjent endringsHistorikk={endringsHistorikk} />
+    <HistorikkPrisOgBetalingGodkjent
+      deltakerEndring={deltakerEndring}
+      godkjenning={godkjenning}
+    />
   )
 }

@@ -1,8 +1,10 @@
 import { BodyLong, Detail, ReadMore } from '@navikt/ds-react'
 import {
   DeltakerEndring,
+  EndringType,
   Forslag as HistorikkForslag,
-  ForslagStatusType
+  ForslagStatusType,
+  PrisOgBetaling
 } from 'deltaker-flate-common'
 import { Tiltakskode } from '../../../../../api/data/tiltak'
 import {
@@ -29,9 +31,31 @@ interface Props {
 }
 
 export const Endringsdetaljer = ({ deltakerEndring, tiltakskode }: Props) => {
+  const endring = deltakerEndring.endring
+  const erPrisinfoGodkjenning =
+    endring.type === EndringType.GodkjennPrisinfoHovedvedtak ||
+    endring.type === EndringType.GodkjennPrisinfoEndringsvedtak
+
   return (
     <>
-      {getEndringsDetaljer(deltakerEndring.endring, tiltakskode)}
+      {erPrisinfoGodkjenning ? (
+        <>
+          <BodyLong size="small">
+            {endring.type === EndringType.GodkjennPrisinfoHovedvedtak
+              ? 'Pris og betalingsbetingelser er godkjent, og vedtak er fattet.'
+              : 'Pris og betalingsbetingelser er godkjent.'}
+          </BodyLong>
+          <PrisOgBetaling
+            prisinformasjon={endring.prisinformasjon}
+            headinglevel="3"
+            showHeading={false}
+            compact
+            visTilleggsstonaderInfo={false}
+          />
+        </>
+      ) : (
+        getEndringsDetaljer(endring, tiltakskode)
+      )}
       <Detail className={styles.endring_detail} textColor="subtle">
         {`Endret ${formatDate(deltakerEndring.endret)} av ${deltakerEndring.endretAv} ${deltakerEndring.endretAvEnhet}.`}
       </Detail>
