@@ -6,7 +6,7 @@ metadata:
   labels:
     team: amt
 spec:
-  image: {{ poaoFrontendImage }}
+  image: {{ poaoFrontendTestImage }}
   port: 8080
   ingresses:
     - https://amt.intern.dev.nav.no/deltakeroversikt
@@ -41,12 +41,24 @@ spec:
     outbound:
       rules:
         - application: amt-tiltaksarrangor-bff
+        - application: nav-dekoratoren
+          namespace: navno
   env:
     - name: JSON_CONFIG
       value: >
         {
           "contextPath": "/deltakeroversikt",
           "fallbackStrategy": "SERVE_INDEX_HTML",
+          "dekorator": {
+            "env": "dev",
+            "simple": false,
+            "chatbot": true,
+            "context": "samarbeidspartner",
+            "simpleFooter": true,
+            "shareScreen": false,
+            "level": "Level4",
+            "logoutWarning": true
+          },
           "gcs": {
             "bucketName": "amt-tiltaksarrangor-flate-dev"
           },

@@ -1,1 +1,2 @@
 poaoFrontendImage: europe-north1-docker.pkg.dev/nais-management-233d/poao/poao-frontend:2026.12.17_07.34-8528910054eb
+poaoFrontendTestImage: europe-north1-docker.pkg.dev/nais-management-233d/poao/poao-frontend:TEST_2026.12.21_10.33-e3de079b7b38

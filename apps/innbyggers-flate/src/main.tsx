@@ -5,13 +5,13 @@ import {
   faroBeforeSend,
   resolveFaroEnvironment
 } from 'deltaker-flate-common'
-import { injectDecoratorClientSide } from '@navikt/nav-dekoratoren-moduler'
 import React from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { AppRoutes } from './Routes.tsx'
 import './index.css'
 import { useMock } from './utils/environment-utils.ts'
 import { createRoot } from 'react-dom/client'
+import { setupNavDekorator } from './utils/nav-dekorator'
 
 const AppWithErrorBoundary = withFaroErrorBoundary(
   () => (
@@ -23,17 +23,7 @@ const AppWithErrorBoundary = withFaroErrorBoundary(
 )
 
 const renderApp = () => {
-  // list of parameters and default values: https://github.com/navikt/nav-dekoratoren?tab=readme-ov-file#parametere
-  if (import.meta.env.MODE !== 'offline') {
-    void injectDecoratorClientSide({
-      env: import.meta.env.MODE === 'production' ? 'prod' : 'dev',
-      params: {
-        level: 'Level4',
-        logoutWarning: true,
-        teamName: 'amt-deltaker-innbyggers-flate.amt'
-      }
-    })
-  }
+  setupNavDekorator()
 
   const container = document.getElementById('root')
   const root = createRoot(container!)
