@@ -43,21 +43,12 @@ spec:
     outbound:
       rules:
         - application: amt-deltaker-bff
-        - application: nav-dekoratoren
-          namespace: navno
   env:
     - name: JSON_CONFIG
       value: >
         {
           "contextPath": "/arbeidsmarkedstiltak",
           "fallbackStrategy": "SERVE_INDEX_HTML",
-          "dekorator": {
-            "env": "prod",
-            "simple": false,
-            "chatbot": true,
-            "level": "Level4",
-            "logoutWarning": true
-          },
           "gcs": {
             "bucketName": "amt-deltaker-innbyggers-flate-prod"
           },
