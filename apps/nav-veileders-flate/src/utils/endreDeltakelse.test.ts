@@ -6,6 +6,7 @@ import {
   EndreDeltakelseType,
   Oppstartstype,
   Pameldingstype,
+  PrisinformasjonType,
   Tiltakskode
 } from 'deltaker-flate-common'
 import {
@@ -289,6 +290,42 @@ describe('getEndreDeltakelsesValg - visning av ENDRE_PRISINFO', () => {
 
     const valg = getEndreDeltakelsesValg(d)
     expect(valg).not.toContain(EndreDeltakelseType.ENDRE_PRISINFO)
+  })
+
+  it('viser ikke ENDRE_PRISINFO for IKKE_AKTUELL når prisinfo mangler', () => {
+    const d = lagDeltaker({
+      deltakerliste: {
+        ...lagDeltaker({}).deltakerliste,
+        erEnkeltplass: true
+      },
+      status: {
+        ...lagDeltaker({}).status,
+        type: DeltakerStatusType.IKKE_AKTUELL
+      }
+    })
+
+    const valg = getEndreDeltakelsesValg(d)
+    expect(valg).not.toContain(EndreDeltakelseType.ENDRE_PRISINFO)
+  })
+
+  it('viser ENDRE_PRISINFO for IKKE_AKTUELL når prisinfo finnes', () => {
+    const d = lagDeltaker({
+      deltakerliste: {
+        ...lagDeltaker({}).deltakerliste,
+        erEnkeltplass: true,
+        prisinformasjon: {
+          type: PrisinformasjonType.Anskaffelse,
+          pris: 1234
+        }
+      },
+      status: {
+        ...lagDeltaker({}).status,
+        type: DeltakerStatusType.IKKE_AKTUELL
+      }
+    })
+
+    const valg = getEndreDeltakelsesValg(d)
+    expect(valg).toContain(EndreDeltakelseType.ENDRE_PRISINFO)
   })
 
   it('viser ikke ENDRE_PRISINFO når deltakelsen er låst', () => {
