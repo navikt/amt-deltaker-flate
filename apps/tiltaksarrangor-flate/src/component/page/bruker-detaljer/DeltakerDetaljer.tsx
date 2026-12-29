@@ -26,7 +26,8 @@ export const DeltakerDetaljer = (props: { visTildeling: boolean }) => {
   const visDeltakerVurdering =
     deltaker.deltakerliste.pameldingstype ===
       Pameldingstype.TRENGER_GODKJENNING &&
-    erOpplaringstiltak(deltaker.deltakerliste.tiltakskode)
+    (erOpplaringstiltak(deltaker.deltakerliste.tiltakskode) ||
+      deltaker.deltakerliste.tiltakskode === Tiltakskode.JOBBKLUBB)
 
   return (
     <div className={styles.detaljer}>

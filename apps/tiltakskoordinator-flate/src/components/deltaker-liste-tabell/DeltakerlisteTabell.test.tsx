@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   Oppstartstype,
   Pameldingstype,
@@ -79,6 +79,13 @@ const renderTabell = (deltakere: Deltaker[]) =>
   )
 
 describe('DeltakerlisteTabell', () => {
+  afterEach(() => {
+    deltakerlisteDetaljer.tiltakskode = {
+      kode: Tiltakskode.ARBEIDSMARKEDSOPPLAERING,
+      visningsnavn: 'Arbeidsmarkedsopplæring'
+    }
+  })
+
   it('viser navn på deltakere fra prop', () => {
     renderTabell([
       lagDeltaker('1', 'Ola', 'Nordmann'),
@@ -104,6 +111,20 @@ describe('DeltakerlisteTabell', () => {
     expect(screen.getByText('Nav-enhet')).toBeTruthy()
     expect(screen.getByRole('columnheader', { name: /Søkt inn/ })).toBeTruthy()
     expect(screen.getByText('Status')).toBeTruthy()
+  })
+
+  it('viser arrangørens vurderingskolonne for en delt jobbklubbdeltaker', () => {
+    deltakerlisteDetaljer.tiltakskode = {
+      kode: Tiltakskode.JOBBKLUBB,
+      visningsnavn: 'Jobbklubb'
+    }
+    const deltaker = lagTestDeltaker({ erManueltDeltMedArrangor: true })
+
+    renderTabell([deltaker])
+
+    expect(
+      screen.getByRole('columnheader', { name: /Vurdering, arrangør/ })
+    ).toBeTruthy()
   })
 
   it('viser start- og sluttdato-kolonner når løpende oppstart', () => {
