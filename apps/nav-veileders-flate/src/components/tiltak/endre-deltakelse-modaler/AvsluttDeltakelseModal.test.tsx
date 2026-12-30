@@ -14,6 +14,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppContext } from '../../../AppContext'
 import { avsluttDeltakelse, endreAvslutning } from '../../../api/api'
 import { getMockDeltaker } from '../../../mocks/mockDeltakere'
+import { fyllInnDatoOgForventFeilEtterLagre } from '../../test-utils/date-validation-test-utils'
 import {
   DATO_ETTER_IDAG_FEILMELDING,
   DATO_ETTER_NAAVAERENDE_SLUTTDATO_FEILMELDING,
@@ -133,20 +134,15 @@ describe('AvsluttDeltakelseModal', () => {
         name: 'Hva er ny sluttdato?'
       })
 
-      await user.clear(input)
-      await user.type(input, value)
-      await user.tab()
-
-      expect(screen.getByText(message)).toBeVisible()
-      expect(input).toHaveValue(value)
-
-      await user.click(screen.getByRole('button', { name: 'Lagre' }))
-
-      expect(screen.getByText(message)).toBeVisible()
+      await fyllInnDatoOgForventFeilEtterLagre({
+        user,
+        input,
+        value,
+        message
+      })
       expect(
         screen.queryByText('Du må velge en sluttdato.')
       ).not.toBeInTheDocument()
-      expect(input).toHaveValue(value)
       expect(avsluttDeltakelse).not.toHaveBeenCalled()
       expect(endreAvslutning).not.toHaveBeenCalled()
     }

@@ -18,6 +18,7 @@ import {
 import { Endringsmodal } from '../../modal/Endringsmodal.tsx'
 import {
   EndreDeltakelsesmengdeModalProps,
+  getGyldigFraError,
   getMengde,
   harEndringSidenSisteDeltakelsesmengde,
   lagFellesDeltakelsesmengdeBodyFelter
@@ -64,11 +65,13 @@ export const EndreDeltakelsesmengdeEnkeltplassModal = ({
   }
 
   const validertRequest = () => {
-    if (
-      dagerPerUkeError ||
-      gyldigFraError ||
-      !validerDagerPerUke(dagerPerUke)
-    ) {
+    const feilGyldigFra =
+      gyldigFraError ?? getGyldigFraError(gyldigFra, deltaker)
+    if (feilGyldigFra) {
+      setGyldigFraError(feilGyldigFra)
+      return null
+    }
+    if (dagerPerUkeError || !validerDagerPerUke(dagerPerUke)) {
       return null
     }
 

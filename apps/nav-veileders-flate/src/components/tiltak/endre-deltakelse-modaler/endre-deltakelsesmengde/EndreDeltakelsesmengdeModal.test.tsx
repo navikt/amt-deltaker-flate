@@ -1,11 +1,18 @@
 import '@testing-library/jest-dom/vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { DeltakerStatusType } from 'deltaker-flate-common'
+import {
+  DeltakerStatusType,
+  ForslagEndringType,
+  ForslagStatusType,
+  HistorikkType,
+  type Forslag
+} from 'deltaker-flate-common'
 import { ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppContext } from '../../../../AppContext.tsx'
 import { DeltakerResponse } from '../../../../api/data/deltaker.ts'
+import { fyllInnDatoOgForventFeilEtterLagre } from '../../../test-utils/date-validation-test-utils.ts'
 import { lagDeltaker as lagDeltakerResponse } from '../../../test-utils/deltaker-context-test-utils.tsx'
 import {
   UGYLDIG_DATO,
@@ -94,7 +101,25 @@ const lagDeltaker = (
     { erEnkeltplass }
   )
 
-const renderModal = (deltaker: DeltakerResponse) =>
+const lagForslag = (gyldigFra: Date): Forslag => ({
+  id: '00000000-0000-4000-8000-000000000001',
+  type: HistorikkType.Forslag,
+  opprettet: new Date('2026-01-01'),
+  begrunnelse: 'Forslag om endret deltakelsesmengde',
+  arrangorNavn: 'Tiltaksarrangør',
+  endring: {
+    type: ForslagEndringType.Deltakelsesmengde,
+    deltakelsesprosent: 80,
+    dagerPerUke: 4,
+    gyldigFra
+  },
+  status: { type: ForslagStatusType.VenterPaSvar }
+})
+
+const renderModal = (
+  deltaker: DeltakerResponse,
+  forslag: Forslag | null = null
+) =>
   render(
     <AppContext.Provider
       value={{
@@ -107,7 +132,7 @@ const renderModal = (deltaker: DeltakerResponse) =>
       <EndreDeltakelsesmengdeModal
         deltaker={deltaker}
         open
-        forslag={null}
+        forslag={forslag}
         onClose={vi.fn()}
         onSuccess={vi.fn()}
       />
@@ -239,19 +264,59 @@ describe('EndreDeltakelsesmengdeModal', () => {
           name: 'Fra når gjelder ny deltakelsesmengde?'
         })
 
-        await user.clear(input)
-        if (value) await user.type(input, value)
-        await user.tab()
-
-        expect(screen.getByText(message)).toBeVisible()
-
-        await user.click(screen.getByRole('button', { name: 'Lagre' }))
-
-        expect(screen.getByText(message)).toBeVisible()
-        expect(input).toHaveValue(value)
+        await fyllInnDatoOgForventFeilEtterLagre({
+          user,
+          input,
+          value,
+          message
+        })
         expect(endreDeltakelsesmengdeMock).not.toHaveBeenCalled()
       }
     )
+  })
+
+  describe.each([
+    { navn: 'gruppe', erEnkeltplass: false },
+    { navn: 'enkeltplass', erEnkeltplass: true }
+  ])('forhåndsutfylt dato fra forslag for $navn', ({ erEnkeltplass }) => {
+    it('avviser dato før deltakerens startdato uten å sende request', async () => {
+      const user = userEvent.setup()
+      renderModal(
+        lagDeltaker(erEnkeltplass),
+        lagForslag(new Date('2025-12-31'))
+      )
+      if (erEnkeltplass) {
+        await user.click(screen.getByRole('radio', { name: 'Nei' }))
+      }
+
+      await user.click(screen.getByRole('button', { name: 'Lagre' }))
+
+      expect(
+        screen.getByText(
+          'Datoen kan ikke velges fordi den er før deltakers startsdato'
+        )
+      ).toBeVisible()
+      expect(endreDeltakelsesmengdeMock).not.toHaveBeenCalled()
+    })
+
+    it('sender request med gyldig dato fra forslag', async () => {
+      const forslag = lagForslag(new Date('2026-06-01'))
+      renderModal(lagDeltaker(erEnkeltplass), forslag)
+
+      await klikkLagre()
+
+      expect(endreDeltakelsesmengdeMock).toHaveBeenCalledWith(
+        'deltaker-1',
+        '0101',
+        expect.objectContaining({
+          deltakelsesprosent: erEnkeltplass ? undefined : 80,
+          dagerPerUke: 4,
+          gyldigFra: '2026-06-01',
+          forslagId: forslag.id,
+          pavirkerPris: false
+        })
+      )
+    })
   })
 
   it.each([

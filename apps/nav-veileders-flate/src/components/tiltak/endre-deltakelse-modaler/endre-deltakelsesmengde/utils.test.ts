@@ -2,7 +2,11 @@ import { Deltakelsesmengde } from 'deltaker-flate-common'
 import { describe, expect, it } from 'vitest'
 import { lagDeltaker as lagDeltakerResponse } from '../../../test-utils/deltaker-context-test-utils.tsx'
 import {
+  getGyldigFraError,
   getMengde,
+  GYLDIG_FRA_FEIL_ETTER_SLUTTDATO,
+  GYLDIG_FRA_FEIL_FOR_STARTDATO,
+  GYLDIG_FRA_FEIL_PAAKREVD,
   harEndringSidenSisteDeltakelsesmengde,
   lagFellesDeltakelsesmengdeBodyFelter
 } from './utils.ts'
@@ -15,6 +19,45 @@ const lagDeltaker = (sisteDeltakelsesmengde: Deltakelsesmengde | null) =>
   })
 
 describe('EndreDeltakelsesmengdeFelles', () => {
+  describe('getGyldigFraError', () => {
+    const deltaker = lagDeltakerResponse({
+      startdato: new Date('2026-01-10'),
+      sluttdato: new Date('2026-06-20')
+    })
+
+    it('krever gyldigFra', () => {
+      const gyldigFraError = getGyldigFraError(undefined, deltaker)
+
+      expect(gyldigFraError).toBe(GYLDIG_FRA_FEIL_PAAKREVD)
+    })
+
+    it('avviser dato før deltakerens startdato', () => {
+      const gyldigFraError = getGyldigFraError(new Date('2026-01-09'), deltaker)
+
+      expect(gyldigFraError).toBe(GYLDIG_FRA_FEIL_FOR_STARTDATO)
+    })
+
+    it('avviser dato etter deltakerens sluttdato', () => {
+      const gyldigFraError = getGyldigFraError(new Date('2026-06-21'), deltaker)
+
+      expect(gyldigFraError).toBe(GYLDIG_FRA_FEIL_ETTER_SLUTTDATO)
+    })
+
+    it('godtar startdato og sluttdato som gyldige grenser', () => {
+      const gyldigFraVedStart = getGyldigFraError(
+        new Date('2026-01-10'),
+        deltaker
+      )
+      const gyldigFraVedSlutt = getGyldigFraError(
+        new Date('2026-06-20'),
+        deltaker
+      )
+
+      expect(gyldigFraVedStart).toBeUndefined()
+      expect(gyldigFraVedSlutt).toBeUndefined()
+    })
+  })
+
   describe('harEndringSidenSisteDeltakelsesmengde', () => {
     it('returnerer true når deltakelsesmengder er null', () => {
       const harEndring = harEndringSidenSisteDeltakelsesmengde(

@@ -13,6 +13,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppContext } from '../../../AppContext'
 import { endreDeltakelseStartdato } from '../../../api/api'
 import { getMockDeltaker } from '../../../mocks/mockDeltakere'
+import { fyllInnDatoOgForventFeilEtterLagre } from '../../test-utils/date-validation-test-utils'
 import {
   DATO_UTENFOR_TILTAKGJENNOMFORING,
   MAX_START_DATO,
@@ -123,16 +124,12 @@ describe('EndreOppstartsdatoModal', () => {
       renderModal(erEnkeltplass)
       const input = screen.getByRole('textbox', { name: 'Ny oppstartsdato' })
 
-      await user.clear(input)
-      if (value) await user.type(input, value)
-      await user.tab()
-
-      expect(screen.getByText(message)).toBeVisible()
-
-      await user.click(screen.getByRole('button', { name: 'Lagre' }))
-
-      expect(screen.getByText(message)).toBeVisible()
-      expect(input).toHaveValue(value)
+      await fyllInnDatoOgForventFeilEtterLagre({
+        user,
+        input,
+        value,
+        message
+      })
       expect(endreDeltakelseStartdato).not.toHaveBeenCalled()
     }
   )
