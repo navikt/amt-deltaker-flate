@@ -259,7 +259,8 @@ export const kanDeleDeltakerMedArrangorForVurdering = (
   return (
     pameldingstype === Pameldingstype.TRENGER_GODKJENNING &&
     !erEnkeltplass &&
-    (tiltakskode === Tiltakskode.GRUPPE_ARBEIDSMARKEDSOPPLAERING ||
+    (tiltakskode === Tiltakskode.JOBBKLUBB ||
+      tiltakskode === Tiltakskode.GRUPPE_ARBEIDSMARKEDSOPPLAERING ||
       tiltakskode === Tiltakskode.GRUPPE_FAG_OG_YRKESOPPLAERING ||
       tiltakskode === Tiltakskode.ARBEIDSMARKEDSOPPLAERING ||
       tiltakskode === Tiltakskode.FAG_OG_YRKESOPPLAERING ||

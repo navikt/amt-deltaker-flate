@@ -8,13 +8,65 @@ import {
   harGyldigDatoformat,
   harDeltakelsesmengde,
   haveSameContents,
+  kanDeleDeltakerMedArrangorForVurdering,
   logServerError,
   NOK_FORMATTER
 } from './utils'
-import { Tiltakskode } from '../model/deltaker'
+import { Pameldingstype, Tiltakskode } from '../model/deltaker'
 import { PrisinformasjonType, Tilskuddstype } from '../model/prisinformasjon'
 
 afterEach(() => vi.restoreAllMocks())
+
+describe('kanDeleDeltakerMedArrangorForVurdering', () => {
+  it.each([
+    Tiltakskode.JOBBKLUBB,
+    Tiltakskode.GRUPPE_ARBEIDSMARKEDSOPPLAERING,
+    Tiltakskode.GRUPPE_FAG_OG_YRKESOPPLAERING,
+    Tiltakskode.ARBEIDSMARKEDSOPPLAERING,
+    Tiltakskode.FAG_OG_YRKESOPPLAERING,
+    Tiltakskode.NORSKOPPLAERING_GRUNNLEGGENDE_FERDIGHETER_FOV,
+    Tiltakskode.STUDIESPESIALISERING,
+    Tiltakskode.HOYERE_YRKESFAGLIG_UTDANNING
+  ])('tillater deling av %s som trenger godkjenning', (tiltakskode) => {
+    const resultat = kanDeleDeltakerMedArrangorForVurdering(
+      Pameldingstype.TRENGER_GODKJENNING,
+      tiltakskode,
+      false
+    )
+
+    expect(resultat).toBe(true)
+  })
+
+  it('tillater ikke deling av jobbklubb med direkte vedtak', () => {
+    const resultat = kanDeleDeltakerMedArrangorForVurdering(
+      Pameldingstype.DIREKTE_VEDTAK,
+      Tiltakskode.JOBBKLUBB,
+      false
+    )
+
+    expect(resultat).toBe(false)
+  })
+
+  it('tillater ikke deling av enkeltplass med jobbklubb som tiltakskode', () => {
+    const resultat = kanDeleDeltakerMedArrangorForVurdering(
+      Pameldingstype.TRENGER_GODKJENNING,
+      Tiltakskode.JOBBKLUBB,
+      true
+    )
+
+    expect(resultat).toBe(false)
+  })
+
+  it('tillater ikke deling av tiltak uten støtte for vurdering', () => {
+    const resultat = kanDeleDeltakerMedArrangorForVurdering(
+      Pameldingstype.TRENGER_GODKJENNING,
+      Tiltakskode.OPPFOLGING,
+      false
+    )
+
+    expect(resultat).toBe(false)
+  })
+})
 
 describe('logServerError', () => {
   it.each([400, 401, 403, 404, 409])(
