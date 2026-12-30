@@ -50,16 +50,24 @@ const skalViseEndreDeltakelsesmengde = (deltaker: DeltakerResponse) =>
   harDeltakerlisteDeltakelsesmengde(deltaker.deltakerliste) &&
   (venterDeltarEllerAvsluttet(deltaker) || erEnkeltplassSoktInn(deltaker))
 
-const skalViseEndrePrisOgBetaling = (deltaker: DeltakerResponse) =>
-  erEnkeltPlass(deltaker) &&
-  [
-    DeltakerStatusType.SOKT_INN,
-    DeltakerStatusType.VENTER_PA_OPPSTART,
-    DeltakerStatusType.DELTAR,
-    DeltakerStatusType.FULLFORT,
-    DeltakerStatusType.AVBRUTT,
-    DeltakerStatusType.IKKE_AKTUELL
-  ].includes(deltaker.status.type)
+const skalViseEndrePrisOgBetaling = (deltaker: DeltakerResponse) => {
+  const status = deltaker.status.type
+  const erIkkeAktuellMedPrisinfo =
+    status === DeltakerStatusType.IKKE_AKTUELL &&
+    Boolean(deltaker.deltakerliste.prisinformasjon)
+
+  return (
+    erEnkeltPlass(deltaker) &&
+    ([
+      DeltakerStatusType.SOKT_INN,
+      DeltakerStatusType.VENTER_PA_OPPSTART,
+      DeltakerStatusType.DELTAR,
+      DeltakerStatusType.FULLFORT,
+      DeltakerStatusType.AVBRUTT
+    ].includes(status) ||
+      erIkkeAktuellMedPrisinfo)
+  )
+}
 
 const skalViseEndreOpplaringKategorisering = (deltaker: DeltakerResponse) =>
   erEnkeltPlass(deltaker) &&
