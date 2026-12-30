@@ -15,6 +15,11 @@ const utledEnv = () => {
 }
 
 export const setupNavDekorator = async (): Promise<void> => {
+  // Behold klientlasting når HTML-en ikke er levert med dekoratøren.
+  if (document.getElementById('decorator-header')) {
+    return
+  }
+
   await injectDecoratorClientSide({
     env: utledEnv(),
     params: {

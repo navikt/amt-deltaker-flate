@@ -42,12 +42,24 @@ spec:
     outbound:
       rules:
         - application: amt-tiltaksarrangor-bff
+        - application: nav-dekoratoren
+          namespace: navno
   env:
     - name: JSON_CONFIG
       value: >
         {
           "contextPath": "/deltakeroversikt",
           "fallbackStrategy": "SERVE_INDEX_HTML",
+          "dekorator": {
+            "env": "prod",
+            "simple": false,
+            "chatbot": true,
+            "context": "samarbeidspartner",
+            "simpleFooter": true,
+            "shareScreen": false,
+            "level": "Level4",
+            "logoutWarning": true
+          },
           "gcs": {
             "bucketName": "amt-tiltaksarrangor-flate-prod"
           },
@@ -74,6 +86,7 @@ spec:
                   "*.psplugin.com",
                   "*.taskanalytics.com",
                   "nav.boost.ai",
+                  "'unsafe-inline'",
                   "'self'",
                   "blob:"
                 ]
