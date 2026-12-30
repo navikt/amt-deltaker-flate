@@ -26,7 +26,9 @@ export enum EndringType {
   EndreSluttarsak = 'EndreSluttarsak',
   ReaktiverDeltakelse = 'ReaktiverDeltakelse',
   FjernOppstartsdato = 'FjernOppstartsdato',
-  EndrePrisinfo = 'EndrePrisinfo'
+  EndrePrisinfo = 'EndrePrisinfo',
+  GodkjennPrisinfoHovedvedtak = 'GodkjennPrisinfoHovedvedtak',
+  GodkjennPrisinfoEndringsvedtak = 'GodkjennPrisinfoEndringsvedtak'
 }
 
 export enum ArrangorEndringsType {
@@ -141,6 +143,33 @@ export const endrePrisinfoSchema = z.object({
   status: z.enum(EndrePrisinfoStatus).nullable()
 })
 
+export const vedtakSchema = z.object({
+  type: z.literal(HistorikkType.Vedtak),
+  fattet: nullableDateSchema,
+  bakgrunnsinformasjon: z.string().nullable(),
+  dagerPerUke: z.number().nullable(),
+  deltakelsesprosent: z.number().nullable(),
+  fattetAvNav: z.boolean(),
+  deltakelsesinnhold: deltakelsesinnholdSchema.nullable(),
+  opprettetAv: z.string(),
+  opprettetAvEnhet: z.string(),
+  opprettet: dateSchema,
+  startdato: nullableDateSchema.optional(),
+  sluttdato: nullableDateSchema.optional(),
+  opplaringKategorisering: opplaringKategoriseringSchema.nullish()
+})
+
+export const godkjennPrisinfoHovedvedtakSchema = z.object({
+  type: z.literal(EndringType.GodkjennPrisinfoHovedvedtak),
+  prisinformasjon: prisinformasjonSchema,
+  vedtak: vedtakSchema
+})
+
+export const godkjennPrisinfoEndringsvedtakSchema = z.object({
+  type: z.literal(EndringType.GodkjennPrisinfoEndringsvedtak),
+  prisinformasjon: prisinformasjonSchema
+})
+
 const endringSchema = z.discriminatedUnion('type', [
   endreBakgrunnsinformasjonSchema,
   endreInnholdSchema,
@@ -155,7 +184,9 @@ const endringSchema = z.discriminatedUnion('type', [
   endreSluttarsakSchema,
   reaktiverDeltakelseSchema,
   fjernOppstartsdatoSchema,
-  endrePrisinfoSchema
+  endrePrisinfoSchema,
+  godkjennPrisinfoHovedvedtakSchema,
+  godkjennPrisinfoEndringsvedtakSchema
 ])
 
 const arrangorLeggTilOppstartSchema = z.object({
@@ -209,22 +240,6 @@ export const soktInnSchema = z.object({
   utkastGodkjentAvNav: z.boolean()
 })
 
-export const vedtakSchema = z.object({
-  type: z.literal(HistorikkType.Vedtak),
-  fattet: nullableDateSchema,
-  bakgrunnsinformasjon: z.string().nullable(),
-  dagerPerUke: z.number().nullable(),
-  deltakelsesprosent: z.number().nullable(),
-  fattetAvNav: z.boolean(),
-  deltakelsesinnhold: deltakelsesinnholdSchema.nullable(),
-  opprettetAv: z.string(),
-  opprettetAvEnhet: z.string(),
-  opprettet: dateSchema,
-  startdato: nullableDateSchema.optional(),
-  sluttdato: nullableDateSchema.optional(),
-  opplaringKategorisering: opplaringKategoriseringSchema.nullish()
-})
-
 export const deltakerEndringSchema = z.object({
   type: z.literal(HistorikkType.Endring),
   endring: endringSchema,
@@ -268,16 +283,6 @@ export const endringFraTiltakskoordinatorSchema = z.object({
   endretAvEnhet: z.string().nullable().optional()
 })
 
-export const enkeltplassOkonomiGodkjentSchema = z.object({
-  type: z.literal(HistorikkType.EnkeltplassOkonomiGodkjent),
-  endretAv: z.string().nullable(),
-  endretAvEnhet: z.string().nullable(),
-  endret: dateSchema,
-  erForsteGodkjenning: z.boolean().default(false),
-  prisinformasjon: prisinformasjonSchema.nullish(),
-  vedtaksdetaljer: vedtakSchema.nullish()
-})
-
 export const deltakerHistorikkSchema = z.discriminatedUnion('type', [
   vedtakSchema,
   soktInnSchema,
@@ -286,8 +291,7 @@ export const deltakerHistorikkSchema = z.discriminatedUnion('type', [
   endringFraArrangorSchema,
   importertFraArenaSchema,
   vurderingFraArrangorSchema,
-  endringFraTiltakskoordinatorSchema,
-  enkeltplassOkonomiGodkjentSchema
+  endringFraTiltakskoordinatorSchema
 ])
 
 export const deltakerHistorikkListeSchema = z.array(deltakerHistorikkSchema)

@@ -70,6 +70,22 @@ const hentTekst = (deltakerEndring: DeltakerEndring) =>
   ).join(' ')
 
 describe('HistorikkEndring', () => {
+  it('viser godkjent prisendring som egen historikkvisning', () => {
+    const text = hentTekst(
+      lagDeltakerEndring({
+        type: EndringType.GodkjennPrisinfoEndringsvedtak,
+        prisinformasjon: {
+          type: PrisinformasjonType.Anskaffelse,
+          pris: 25000,
+          begrunnelse: null
+        }
+      })
+    )
+
+    expect(text).toContain('Godkjent: Endre pris og betalingsbetingelser')
+    expect(text).toContain('Endringen som ble godkjent')
+  })
+
   it.each([
     {
       dagerPerUke: 3,

@@ -1,22 +1,25 @@
 import { MenuElipsisHorizontalCircleFillIcon } from '@navikt/aksel-icons'
 import { Detail, ReadMore, Tag } from '@navikt/ds-react'
-import type { DeltakerHistorikk } from '../../model/deltakerHistorikk'
-import { HistorikkType } from '../../model/forslag'
+import type { DeltakerEndring, Endring } from '../../model/deltakerHistorikk'
+import { EndringType } from '../../model/deltakerHistorikk'
 import { formatDate } from '../../utils/utils'
 import { PrisOgBetaling } from '../PrisOgBetaling'
 import { HistorikkElement } from './HistorikkElement'
 
 interface Props {
-  endringsHistorikk: Extract<
-    DeltakerHistorikk,
-    { type: HistorikkType.EnkeltplassOkonomiGodkjent }
+  deltakerEndring: DeltakerEndring
+  godkjenning: Extract<
+    Endring,
+    { type: EndringType.GodkjennPrisinfoEndringsvedtak }
   >
 }
 
 export const HistorikkPrisOgBetalingGodkjent = ({
-  endringsHistorikk
+  deltakerEndring,
+  godkjenning
 }: Props) => {
-  const { endretAv, endretAvEnhet, endret, prisinformasjon } = endringsHistorikk
+  const { endretAv, endretAvEnhet, endret } = deltakerEndring
+  const { prisinformasjon } = godkjenning
 
   return (
     <HistorikkElement
