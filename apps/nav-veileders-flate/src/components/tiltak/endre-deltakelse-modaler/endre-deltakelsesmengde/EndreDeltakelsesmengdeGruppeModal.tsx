@@ -21,6 +21,7 @@ import {
 } from './EndreDeltakelsesmengdeFelter.tsx'
 import {
   EndreDeltakelsesmengdeModalProps,
+  getGyldigFraError,
   getMengde,
   harEndringSidenSisteDeltakelsesmengde,
   lagFellesDeltakelsesmengdeBodyFelter
@@ -74,6 +75,13 @@ export const EndreDeltakelsesmengdeGruppeModal = ({
   }
 
   const validertRequest = () => {
+    const feilGyldigFra =
+      gyldigFraError ?? getGyldigFraError(gyldigFra, deltaker)
+    if (feilGyldigFra) {
+      setGyldigFraError(feilGyldigFra)
+      return null
+    }
+
     const erMengdeGyldig = validerDeltakelsesMengde(
       deltakelsesprosent,
       dagerPerUke
@@ -82,12 +90,7 @@ export const EndreDeltakelsesmengdeGruppeModal = ({
       return null
     }
 
-    if (
-      deltakelsesprosentError ||
-      dagerPerUkeError ||
-      gyldigFraError ||
-      !erMengdeGyldig
-    ) {
+    if (deltakelsesprosentError || dagerPerUkeError || !erMengdeGyldig) {
       return null
     }
 

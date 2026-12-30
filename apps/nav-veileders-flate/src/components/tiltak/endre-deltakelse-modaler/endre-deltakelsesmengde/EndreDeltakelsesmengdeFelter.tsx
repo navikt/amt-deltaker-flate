@@ -2,6 +2,7 @@ import { NumberTextField } from '../../../NumberTextField.tsx'
 import { SimpleDatePicker } from '../../SimpleDatePicker.tsx'
 import { DeltakerResponse } from '../../../../api/data/deltaker.ts'
 import { UGYLDIG_DATO_FORMAT } from '../../../../utils/varighet'
+import { getGyldigFraError } from './utils.ts'
 
 interface DagerPerUkeFieldProps {
   label: string
@@ -55,21 +56,15 @@ export const GyldigFraField = ({
         fromDate={deltaker.startdato ?? undefined}
         toDate={deltaker.sluttdato ?? undefined}
         error={gyldigFraError ?? null}
-        onValidate={(validation, _newDate, errorMessage) => {
-          if (validation.isBefore) {
-            onValidate(
-              'Datoen kan ikke velges fordi den er før deltakers startsdato'
-            )
-          } else if (validation.isAfter) {
-            onValidate(
-              'Datoen kan ikke velges fordi den er etter deltakers sluttdato'
-            )
-          } else if (validation.isEmpty) {
-            onValidate(
-              'Du må velge en dato for når deltakelsesmengden skal gjelde fra'
-            )
-          } else if (errorMessage) {
+        onValidate={(validation, newDate, errorMessage) => {
+          if (errorMessage) {
             onValidate(errorMessage)
+          } else if (
+            validation.isBefore ||
+            validation.isAfter ||
+            validation.isEmpty
+          ) {
+            onValidate(getGyldigFraError(newDate, deltaker))
           } else if (validation.isInvalid) {
             onValidate(UGYLDIG_DATO_FORMAT)
           } else {
